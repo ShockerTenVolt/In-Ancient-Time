@@ -2,7 +2,9 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 0.39.3
+## Install version 0.40.0
+
+The map adds 2,481 hedge squares along 65 mapped Dartford hedgerows. Hawthorn and hazel line open boundaries, with clipped hedges beside buildings. Each woodland species now has its own seasonal palette and a slight tint variation between individual trees.
 
 The six woodland species have directional light across their crowns, shadowed branches and individually painted leaves. All four mature oak forms follow the seasons from bare winter branches to autumn leaf litter.
 
