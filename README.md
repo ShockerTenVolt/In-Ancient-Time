@@ -2,7 +2,9 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 0.40.1
+## Install version 0.40.2
+
+The 393 former car-spawn bays across 83 car parks now roll exclusively for a civilian bicycle when Bicycle! is enabled, using its sandbox spawn rate. With Bicycle! disabled the bays stay empty. Existing untouched cars still in their original spawn position get a broken engine when loaded. Entered or moved vehicles keep their condition.
 
 All live TV frequencies are silent. Portable, placed and vehicle radios stay off, including walkie-talkies and ham sets. Powered TVs can play VHS tapes. On each client and server, enable ZombieBuddy and approve the map component `ancienttime.airwaves` when prompted. Restart an existing session to load the update.
 
@@ -14,5 +16,5 @@ Download [the Windows installer](Install-In-Ancient-Time.bat) using GitHub’s *
 
 For a manual install, extract [the release ZIP](In-Ancient-Time.zip) into your Zomboid profile’s `mods` folder. New servers use mod ID `InAncientTime` and map directory `In Ancient Time`. Existing installations should upgrade with the installer to retain their saved map identifiers. A fresh client joining a server that retained its older identifiers can run `Install-In-Ancient-Time.bat /legacy`.
 
-Homes and shops have dry storage for off-grid supplies. Standard vehicle zones and native room names support compatible content mods. Five local trees and shrubs change with the seasons. Existing saved chunks retain their stored state.
+Homes and shops have dry storage for off-grid supplies. Native room names support compatible content mods, including indoor bicycle spawns. Five local trees and shrubs change with the seasons.
 
