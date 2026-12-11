@@ -2,7 +2,9 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 0.40.0
+## Install version 0.40.1
+
+All live TV frequencies are silent. Portable, placed and vehicle radios stay off, including walkie-talkies and ham sets. Powered TVs can play VHS tapes. On each client and server, enable ZombieBuddy and approve the map component `ancienttime.airwaves` when prompted. Restart an existing session to load the update.
 
 The map adds 2,481 hedge squares along 65 mapped Dartford hedgerows. Hawthorn and hazel line open boundaries, with clipped hedges beside buildings. Each woodland species now has its own seasonal palette and a slight tint variation between individual trees.
 
