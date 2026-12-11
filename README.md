@@ -1,11 +1,12 @@
-# Dartford Afterfall
+# In Ancient Time
 
-A playable Dartford, Kent map for Project Zomboid Build 42.
+A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-[Download the latest map ZIP](https://github.com/ShockerTenVolt/DartfordAfterfall/raw/refs/heads/main/DartfordAfterfall-playtest.zip). Extract it into your `Zomboid/mods` folder so `DartfordAfterfall/42/mod.info` sits inside it. Enable Dartford Afterfall and its three Workshop dependencies on each system.
+## Install version 0.39.0
 
-- [Unofficial Mappers Community Tile Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3628736763)
-- [Simon MD’s Tiles](https://steamcommunity.com/sharedfiles/filedetails/?id=2852704777)
-- [10 Years Later for Build 42](https://steamcommunity.com/sharedfiles/filedetails/?id=3781486512)
+Download [the Windows installer](Install-In-Ancient-Time.bat) using GitHub’s **Download raw file** button. It contains the map, Dartford Load Time and Animal Population Fix. Close the game and its dedicated server before installing. The installer lists missing Steam Workshop dependencies. Enable the three tile packs, ZombieBuddy, both helpers and In Ancient Time. Review ZombieBuddy’s Java-mod approval prompt on each new device.
 
-The map project's release script updates the same ZIP after each tested map change. Earlier versions are available in the ZIP's Git history.
+For a manual install, extract [the release ZIP](In-Ancient-Time.zip) into your Zomboid profile’s `mods` folder. New servers use mod ID `InAncientTime` and map directory `In Ancient Time`. Existing installations should upgrade with the installer to retain their saved map identifiers. A fresh client joining a server that retained its older identifiers can run `Install-In-Ancient-Time.bat /legacy`.
+
+Homes and shops have dry storage for off-grid supplies. Standard vehicle zones and native room names support compatible content mods. Five local trees and shrubs change with the seasons. Existing saved chunks retain their stored state.
+
