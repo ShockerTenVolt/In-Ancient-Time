@@ -2,7 +2,9 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 0.39.0
+## Install version 0.39.1
+
+Mature English oaks now use the same fine leaf strokes as the other woodland trees. All four oak forms follow the seasons, from bare winter branches to autumn leaf litter.
 
 Download [the Windows installer](Install-In-Ancient-Time.bat) using GitHub’s **Download raw file** button. It contains the map, Dartford Load Time and Animal Population Fix. Close the game and its dedicated server before installing. The installer lists missing Steam Workshop dependencies. Enable the three tile packs, ZombieBuddy, both helpers and In Ancient Time. Review ZombieBuddy’s Java-mod approval prompt on each new device.
 
