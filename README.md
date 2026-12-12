@@ -2,7 +2,11 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 0.40.2
+## Install version 1.0.0
+
+Pick a starting district on the scorched Dartford street plan. Central Park, Temple Hill, Blackdale Farm and Erith are the standard choices. Sandbox and multiplayer offer eleven districts. Click the pins or the list, scroll to zoom, drag to pan and double-click to reset. M still opens the detailed in-game map.
+
+Restoring power now lets you use native light switches in permanent buildings. Seven small kitchens and one pharmacy lack separate switches. The update also corrects TV stands and kitchen cabinets. Previously explored chunks can retain their old furnishings and wiring. Start a new world for the full interior update.
 
 The 393 former car-spawn bays across 83 car parks now roll exclusively for a civilian bicycle when Bicycle! is enabled, using its sandbox spawn rate. With Bicycle! disabled the bays stay empty. Existing untouched cars still in their original spawn position get a broken engine when loaded. Entered or moved vehicles keep their condition.
 
