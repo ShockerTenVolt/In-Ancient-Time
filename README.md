@@ -2,7 +2,13 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.1.0
+## Install version 1.2.0
+
+Brooklands Lake and the crossings behind Holy Trinity now have low, guarded decks. New railings, bridge beams and landings cover the town centre, outer roads and railway. The M25 and its long slip road continue across the Darenth map boundary. The QEII Bridge keeps its existing design.
+
+Look for damaged signals, signed junctions, bus stops, 15 ruined double-deckers and British liveries on burnt vehicles. The buses are solid scenery. Each has room for traffic to pass. Other mods or saved vehicles may occupy the clear lane.
+
+Excavation is optional. If you use it, enable Excavation and its required Starlit Library on each machine. On this map the integration prevents stair cuts through incline supports, deck edges and water. Start basement stairs on clear, flat, natural ground. Existing saves may keep old objects or terrain in explored chunks. A fresh world gives you all the new geometry and fixtures.
 
 The war memorial, clock towers, churches and shopfronts have new pixel details. Across Dartford, worn paint, patches of lichen and climbing ivy weather the buildings. One Bell Corner keeps its stepped paving and has a clear stage. The update also fixes collision at the bandstand, playgrounds and swimming pool. Already explored areas can retain older map objects. Use a fresh world to see every layout change.
 
