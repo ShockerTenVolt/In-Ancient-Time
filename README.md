@@ -2,7 +2,11 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.0.3
+## Install version 1.1.0
+
+The war memorial, clock towers, churches and shopfronts have new pixel details. Across Dartford, worn paint, patches of lichen and climbing ivy weather the buildings. One Bell Corner keeps its stepped paving and has a clear stage. The update also fixes collision at the bandstand, playgrounds and swimming pool. Already explored areas can retain older map objects. Use a fresh world to see every layout change.
+
+Download the individual installer or ZIP using GitHub’s **Download raw file** button. Both are stored with Git LFS. If you clone the repository, run `git lfs pull` before installing.
 
 Brooklands Lake replaces Blackdale Farm as a starting district. Both starts are inside houses on the north bank. Blackdale Farm remains accessible on foot. The hand-drawn marks on the street plan are decorative.
 
