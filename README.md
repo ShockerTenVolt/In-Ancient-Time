@@ -2,7 +2,9 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.0.1
+## Install version 1.0.2
+
+The starting street plan now carries hand-drawn notes and sketches. These marks are decorative. The brass and red pins still select the same starting districts.
 
 The map now plays its own theme in the main menu. Enable In Ancient Time in the main Mods list, allow the updated `ancienttime.airwaves` component if ZombieBuddy prompts you and restart the game. The Music slider controls the theme. The game's score resumes on leaving the menu.
 
