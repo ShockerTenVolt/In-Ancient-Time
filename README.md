@@ -2,7 +2,9 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.0.0
+## Install version 1.0.1
+
+The map now plays its own theme in the main menu. Enable In Ancient Time in the main Mods list, allow the updated `ancienttime.airwaves` component if ZombieBuddy prompts you and restart the game. The Music slider controls the theme. The game's score resumes on leaving the menu.
 
 Pick a starting district on the scorched Dartford street plan. Central Park, Temple Hill, Blackdale Farm and Erith are the standard choices. Sandbox and multiplayer offer eleven districts. Click the pins or the list, scroll to zoom, drag to pan and double-click to reset. M still opens the detailed in-game map.
 
