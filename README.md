@@ -2,13 +2,13 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.0.2
+## Install version 1.0.3
 
-The starting street plan now carries hand-drawn notes and sketches. These marks are decorative. The brass and red pins still select the same starting districts.
+Brooklands Lake replaces Blackdale Farm as a starting district. Both starts are inside houses on the north bank. Blackdale Farm remains accessible on foot. The hand-drawn marks on the street plan are decorative.
 
 The map now plays its own theme in the main menu. Enable In Ancient Time in the main Mods list, allow the updated `ancienttime.airwaves` component if ZombieBuddy prompts you and restart the game. The Music slider controls the theme. The game's score resumes on leaving the menu.
 
-Pick a starting district on the scorched Dartford street plan. Central Park, Temple Hill, Blackdale Farm and Erith are the standard choices. Sandbox and multiplayer offer eleven districts. Click the pins or the list, scroll to zoom, drag to pan and double-click to reset. M still opens the detailed in-game map.
+Pick a starting district on the scorched Dartford street plan. Central Park, Temple Hill, Brooklands Lake and Erith are the standard choices. Sandbox and multiplayer offer eleven districts. Click the pins or the list, scroll to zoom, drag to pan and double-click to reset. M still opens the detailed in-game map.
 
 Restoring power now lets you use native light switches in permanent buildings. Seven small kitchens and one pharmacy lack separate switches. The update also corrects TV stands and kitchen cabinets. Previously explored chunks can retain their old furnishings and wiring. Start a new world for the full interior update.
 
