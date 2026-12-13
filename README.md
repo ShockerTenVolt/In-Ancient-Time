@@ -2,7 +2,11 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.2.3
+## Install version 1.2.4
+
+This release adds garden fences, brick walls, hedges and garden fittings across Dartford. It reshapes roads and roundabouts, shrinks roadside signs, refits shop displays and changes first-fill goods. It also updates Powder Mill Lane, Phoenix Place, school seating and the Priory entrances. Leigh Academy now uses smaller room sections to reduce work when the campus loads.
+
+Use a new world to see all the new plots, interiors and goods. Back up existing saves before updating. Previously visited areas can keep earlier geometry and loot. The release was checked offline. The effect on freezes at Leigh still needs confirmation in play.
 
 The southern approach to Hawley now includes Oakfield Primary Academy, the Cressy Arms and neighbouring shops, park connections, larger homes, new front walks and smoother road junctions. Petrol station roofs use corrected floor frames. Start a new world to see all the changes together. Existing saves can retain old buildings and roads in previously visited areas.
 
