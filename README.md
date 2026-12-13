@@ -2,7 +2,9 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.2.2
+## Install version 1.2.3
+
+The southern approach to Hawley now includes Oakfield Primary Academy, the Cressy Arms and neighbouring shops, park connections, larger homes, new front walks and smoother road junctions. Petrol station roofs use corrected floor frames. Start a new world to see all the changes together. Existing saves can retain old buildings and roads in previously visited areas.
 
 The QEII Crossing has matching asphalt and depth on both approaches, with the original driving slopes and central break. The new ramp tiles appear in newly generated chunks. Existing saves may retain the old ramps in explored areas.
 
