@@ -2,7 +2,9 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.2.1
+## Install version 1.2.2
+
+The QEII Crossing has matching asphalt and depth on both approaches, with the original driving slopes and central break. The new ramp tiles appear in newly generated chunks. Existing saves may retain the old ramps in explored areas.
 
 New survivors start in worn wool and leather. Roll an outfit or choose individual garments in character creation. The wardrobe replaces the usual profession and unlocked clothing lists while In Ancient Time is enabled. Short-sighted survivors keep their prescription glasses. Dirt can be washed out and torn garments can be mended. Returning survivors keep what they were wearing.
 
