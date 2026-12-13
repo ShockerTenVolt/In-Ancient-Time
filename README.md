@@ -2,7 +2,22 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.2.5
+## Install version 1.2.6
+
+Look for worn tracks and waymarks across the countryside, faded pedestrian crossings, corrected bus stops and additional street names on the in-game map. These are offline-checked adaptations of historical and recent surveys. Existing ground levels, buildings and saved worlds are preserved.
+
+Rights of way data provided by Kent County Council via Barry Cornelius, rowmaps, 21 May 2026. Contains public sector information licensed under the Open Government Licence v3.0. Contains Ordnance Survey data © Crown copyright and database right 2026. Illustrative game interpretation, not a definitive map.
+https://www.rowmaps.com/datasets/KT/
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+© OpenStreetMap contributors, ODbL. Geofabrik archive at 1 January 2015 and later project extracts.
+https://www.openstreetmap.org/copyright
+https://download.geofabrik.de/europe/united-kingdom/england/kent.html
+
+Bus stops adapted from Department for Transport NaPTAN under the Open Government Licence v3.0.
+https://naptan.api.dft.gov.uk/
+Terrain uses Environment Agency information under the Open Government Licence v3.0.
+https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc
 
 The world polish update repairs approaches to the crossing and the bank-level bridges, reconnects Station Approach on the map screen and removes stray fence sections. It also separates neighbouring houses, clears blocked thresholds and closes upstairs doors that opened over empty space. Navigation data follows ground-floor rooms across cell boundaries.
 
