@@ -2,7 +2,11 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.2.0
+## Install version 1.2.1
+
+New survivors start in worn wool and leather. Roll an outfit or choose individual garments in character creation. The wardrobe replaces the usual profession and unlocked clothing lists while In Ancient Time is enabled. Short-sighted survivors keep their prescription glasses. Dirt can be washed out and torn garments can be mended. Returning survivors keep what they were wearing.
+
+Clothing comes from [Medieval Z by Nik](https://steamcommunity.com/sharedfiles/filedetails/?id=3661164291). Subscribe separately. No Medieval Z assets are bundled. On a dedicated server add `3661164291` to WorkshopItems and enable `MedievalZ` before the map on the server and all clients. Update the map on both sides before connecting. The wardrobe is part of In Ancient Time and needs no separate toggle.
 
 Brooklands Lake and the crossings behind Holy Trinity now have low, guarded decks. New railings, bridge beams and landings cover the town centre, outer roads and railway. The M25 and its long slip road continue across the Darenth map boundary. The QEII Bridge keeps its existing design.
 
@@ -30,7 +34,7 @@ The map adds 2,481 hedge squares along 65 mapped Dartford hedgerows. Hawthorn an
 
 The six woodland species have directional light across their crowns, shadowed branches and individually painted leaves. All four mature oak forms follow the seasons from bare winter branches to autumn leaf litter.
 
-Download [the Windows installer](Install-In-Ancient-Time.bat) using GitHub’s **Download raw file** button. It contains the map, Dartford Load Time and Animal Population Fix. Close the game and its dedicated server before installing. The installer lists missing Steam Workshop dependencies. Enable the three tile packs, ZombieBuddy, both helpers and In Ancient Time. Review ZombieBuddy’s Java-mod approval prompt on each new device.
+Download [the Windows installer](Install-In-Ancient-Time.bat) using GitHub’s **Download raw file** button. It contains the map, Dartford Load Time and Animal Population Fix. Close the game and its dedicated server before installing. The installer lists missing Steam Workshop dependencies. Enable the three tile packs, Medieval Z, ZombieBuddy, both helpers and In Ancient Time. Review ZombieBuddy’s Java-mod approval prompt on each new device.
 
 For a manual install, extract [the release ZIP](In-Ancient-Time.zip) into your Zomboid profile’s `mods` folder. New servers use mod ID `InAncientTime` and map directory `In Ancient Time`. Existing installations should upgrade with the installer to retain their saved map identifiers. A fresh client joining a server that retained its older identifiers can run `Install-In-Ancient-Time.bat /legacy`.
 
