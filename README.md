@@ -4,6 +4,14 @@ A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries afte
 
 ## Install version 1.3.0
 
+### Aegis Panel storage repair
+
+Close Project Zomboid and its server before running either Windows file. The full installer now checks for Aegis Panel automatically. For an existing installation, download and run **Repair-Aegis-Panel.bat** alone to avoid downloading or reinstalling the map. This is also available as `Install-In-Ancient-Time.bat /aegis`. The map ZIP itself is unchanged.
+
+The repair targets the tested Build 42 version of Aegis Panel (Workshop 3766508989). It backs up Aegis_Store.lua in Zomboid/DartfordBackups/Aegis, then updates it to save through Aegis Panel's own storage handle. Old Aegis text files are copied to mod_storage/ap/Aegis only where no file exists. It skips unrecognised versions. Steam updates can replace the Workshop file. If the same error returns, rerun the repair. Use matching mod files on multiplayer hosts and clients.
+
+### Map changes
+
 Characters start without personal ID. The mod filters vanilla ID cards, passports, badges and personal dog tags from loot and removes them from existing inventories when opened. Keep a backup if those items matter in your old save.
 
 Enable [Medieval Makeshiftery by kiyoshi](https://steamcommunity.com/sharedfiles/filedetails/?id=3729408022) on the server and clients for occasional bonus armour in wooden camp chests. One third of camps stay empty. Stocked chests roll once at one chance in six, and visited camps do not refill. This optional mod currently provides armour only.
