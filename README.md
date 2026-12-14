@@ -2,7 +2,15 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.3.5
+## Install version 1.3.6
+
+### Houses, shopfronts and garden boundaries
+
+This build brings 3,689 houses closer to their streets and extends 15 High Street shop bays. The M map follows the new building footprints. Look for weathered Kent brick, tile hanging, weatherboard, fitted chimneys, downpipes, patterned front paths, paved drives and room-specific interior finishes.
+
+Window glass, including the David Lloyd and shop parade panes, can break and be cleared. Doors and windows still use the game's interactive objects so the required 10 Years Later mod can apply its own damage and barricade settings. The new garden gates open where a solid panel would have blocked private access.
+
+Back up existing saves. Use a fresh world for the complete street layout. Old visited chunks can retain previous walls and furniture, especially at relocated homes. Install the same version on all players and the server. Keep the packaged map layers enabled.
 
 ### Roads, homes and outdoor spaces
 
