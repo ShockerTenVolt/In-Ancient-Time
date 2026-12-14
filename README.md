@@ -2,7 +2,11 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.3.0
+## Install version 1.3.1
+
+### Exterior ivy
+
+Repainted the reusable wall surfaces so vines no longer start over on each storey. On new or unexplored streets, taller ivy now follows continuous exterior walls from the ground to the upper storey. Shorter plants stay below the first floor. The artwork keeps the original wall properties and adds no runtime scripts. Previously explored buildings can retain their saved wall choices. Use the same release on server and clients.
 
 ### Aegis Panel storage repair
 
