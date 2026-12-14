@@ -2,7 +2,17 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.3.4
+## Install version 1.3.5
+
+### Roads, homes and outdoor spaces
+
+This release refits road edges within each map cell. It also rounds exposed pavement ends, clears isolated fragments of grass from the tarmac, and adds drains, entrance mats and inspection covers. The road width and collision data are unchanged.
+
+Look for planted borders alongside the fences in back gardens. Houses have more personal effects including coat hooks, kitchen rails, framed prints and bathroom mirrors. Some larger rooms also have new furniture. Radiators and wall fittings are decorative.
+
+Faded pitch lines and parking bays follow surveyed spaces where the ground permits. Some car park rows are inferred from the available paved area. These markings do not change vehicle spawns.
+
+Use the same map version on the server and all clients. Previously visited areas can retain older scenery and furniture. Back up your world before updating.
 
 ### Prospect Place, streets and interiors
 
