@@ -2,7 +2,9 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.2.7
+## Install version 1.2.8
+
+Wilmington Works on Powder Mill Lane controls the town water supply. Repair the three machines bearing yellow plates, then keep them serviced. Instructions and credits are in WILMINGTON.txt inside the 42 folder. This update also fits the rear path on DR7 and the remaining hill bends. Water starts off and the grid is shared on multiplayer. Use matching versions on clients and server. Lua testing was offline with simulated game events.
 
 The hill footpaths now follow the existing walking surfaces, upper landings and cutaway views. DB18 skirts its fenced plot. Three low oak crossings carry DB1 and DB2 over drainage channels, and DB54 has a dry exit. These crossings are gameplay adaptations of the county route alignments. The original terrain height and slope physics are unchanged. The validation used offline lot and renderer checks.
 
