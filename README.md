@@ -2,7 +2,15 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.3.3
+## Install version 1.3.4
+
+### Prospect Place, streets and interiors
+
+The shops now face south across the pedestrian apron. Look for Bensons for Beds, Bathstore, Carphone Warehouse and Costa under the Matalan sign. Costa has outdoor seating, a service counter, a kitchen and a customer toilet. The M map follows the new footprint.
+
+Pavement corners, garden paths and tarmac changes have softer edges. New wall details include drains, air bricks and meter boxes. Sparse living rooms, bedrooms, waiting rooms, sheds and workshops have more furniture.
+
+Use matching versions on the server and clients. Previously visited chunks can keep older buildings and furniture. Back up your world before updating. A new world shows the full layout.
 
 ### Roofs, gardens and Wilmington waterworks
 
