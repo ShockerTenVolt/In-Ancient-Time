@@ -2,7 +2,13 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.2.9
+## Install version 1.3.0
+
+Characters start without personal ID. The mod filters vanilla ID cards, passports, badges and personal dog tags from loot and removes them from existing inventories when opened. Keep a backup if those items matter in your old save.
+
+Enable [Medieval Makeshiftery by kiyoshi](https://steamcommunity.com/sharedfiles/filedetails/?id=3729408022) on the server and clients for occasional bonus armour in wooden camp chests. One third of camps stay empty. Stocked chests roll once at one chance in six, and visited camps do not refill. This optional mod currently provides armour only.
+
+Tall privet, copper beech hedges, yew topiary and flowering borders use 64 hand-pixelled seasonal frames. Existing tiles keep their original movement and shovel rules.
 
 Wilmington Works on Powder Mill Lane controls mains water. Repair all three numbered machines. Anyone can right-click the control cabinet five squares south of machine 2 in the north switch house. Choose Central Dartford, Outer Central or Outskirts. One area receives water at a time. A change locks the panel for everyone for 24 in-game hours, even after a restart. Central Dartford is selected initially. The works override the server water shutoff timer. Stored water and independent supplies remain usable.
 
