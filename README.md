@@ -2,7 +2,13 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.3.2
+## Install version 1.3.3
+
+### Roofs, gardens and Wilmington waterworks
+
+Clay and slate roofs have continuous courses and a small overlap to reduce seams. Snow and burnt roof art share the same edges. The oversized Hawley Road board beside the Cressy Arms is now a low street plate.
+
+The waterworks off Powder Mill Lane has a continuous metal perimeter with an open driveway, 338 additional trees including 27 mature oaks, and 212 shrubs. Across the map, 539 garden boundaries have straighter returns. Existing saves can retain the old fence and tree layout in visited areas.
 
 ### Districts, paths and waterfronts
 
