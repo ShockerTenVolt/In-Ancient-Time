@@ -6,7 +6,7 @@ A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries afte
 
 ### Kent streets and shopping precinct
 
-This update refines 554 cells. Look for red brick arches, weathered bay surrounds, cast sills, tiled or boarded gables and coordinated roof finishes on terraces. The High Street has block paving, drains, railings at the Market Street end and continuous shop signs. The Priory sign has its missing first panel back. Short flagstone walks link more doors and drives to the pavement.
+This update refines 554 cells. Look for red brick arches, weathered bay surrounds, cast sills, tiled or boarded gables and coordinated roof finishes on terraces. The High Street has block paving, drains, railings at the Market Street end and continuous shop signs. The Priory sign has its missing first panel back. Inside the arcade, 28 smaller signs now sit clear of their door frames. Short flagstone walks link more doors and drives to the pavement.
 
 Interior changes include splashbacks in 6,632 fitted kitchenettes, washable finishes in clinical areas and replacement finishes for industrial, school and public halls. Four styles of window surround retain the original glass and damage states. The new textures and depth maps install automatically with the map. Keep 10 Years Later enabled for its own damage effects.
 
