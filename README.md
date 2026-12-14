@@ -2,7 +2,15 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.3.1
+## Install version 1.3.2
+
+### Districts, paths and waterfronts
+
+Look for new loading bays, workshops and service yards at Questor and along Powder Mill Lane. The High Street has new upstairs offices, stockrooms and rear approaches. Gardens, field boundaries and front walks vary across Temple Hill, Tree Estate, West Hill, Hawley and Wilmington.
+
+Wayposts mark dry alternatives where the surveyed path intersects a building or water on the game grid. Brooklands, the Darent, the marshes and the creeks have new bank planting, gauges and bridge landing details. Look for verge reflectors, route plates and emergency phone boxes along the A282 and M25. The phones are scenery.
+
+This release adds 59 hand-drawn tile variants. It keeps existing building footprints, water, slope geometry and gameplay scripts. Previously visited areas can retain their saved layout. Use a fresh world to see all the revisions. Keep server and client versions together.
 
 ### Exterior ivy
 
