@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "DARTFORD_INSTALLER=%~f0"
-set "DARTFORD_HEADER_BYTES=0000018296"
+set "DARTFORD_HEADER_BYTES=0000018946"
 set "DARTFORD_INPUT_ZIP=%~1"
 set "DARTFORD_INSTALL_QUIET=0"
 set "DARTFORD_LEGACY_SERVER=0"
@@ -22,8 +22,8 @@ exit /b %DARTFORD_RESULT%
 # Embedded as plain text in Install-In-Ancient-Time.bat by the release builder.
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = [IO.Path]::Combine($PSHOME,'Modules') + ';' + $env:PSModulePath
-$version = '1.3.13'
-$expected = '33d46105e439f26779fed69f93f24c355d15ae8134621c9c4bea76101e472781'
+$version = '1.3.14'
+$expected = '9883bfbda55c6a5836458fff0a654d2bb54d30dfeaa316bf0ed18ba9954ae151'
 $quiet = $env:DARTFORD_INSTALL_QUIET -eq '1'
 $configDir = if ($env:ZOMBOID_CACHEDIR) { $env:ZOMBOID_CACHEDIR } else { Join-Path $env:USERPROFILE 'Zomboid' }
 $configDir = [IO.Path]::GetFullPath($configDir)
@@ -269,7 +269,13 @@ try {
         if (![IO.File]::Exists((Join-Path $media $relative))) { throw "Incomplete map package. Missing $relative" }
     }
     $registered = [regex]::Matches([IO.File]::ReadAllText((Join-Path $media 'registries.lua')), 'CharacterProfession\.register\("iat:iat_[a-z]+"\)')
-    if ($registered.Count -ne 11) { throw 'Expected all eleven In Ancient Time occupations.' }
+    if ($registered.Count -ne 17) { throw 'Expected all seventeen In Ancient Time occupations.' }
+    foreach ($relative in @('lua/server/IATRoleKits.lua','lua/shared/IATBlooder.lua','lua/shared/AncientTimeWardrobe.lua')) {
+        if (![IO.File]::Exists((Join-Path $media $relative))) { throw "Incomplete occupation package. Missing $relative" }
+    }
+    foreach ($role in @('templar','highwayman','architect','blooder','tell','serf')) {
+        if (![IO.File]::Exists((Join-Path $media "textures/profession_iat_$role.png"))) { throw "Missing $role icon" }
+    }
     $names = @('DartfordLoadTime','AnimalPopulationFix')
     foreach ($name in $names) {
         $base = Join-Path $stage $name
@@ -309,7 +315,8 @@ try {
         throw
     }
     Write-Host "Installed In Ancient Time, Dartford Load Time and Animal Population Fix."
-    Write-Host 'The Build 42 occupation framework and 11 survivor roles are included in the map. Leave the old 10 Years Later Occupations and Profession Framework mods disabled.'
+    Write-Host 'The map includes the Build 42 framework and 17 occupations. Leave the old 10 Years Later Occupations and Profession Framework add-ons disabled.'
+    Write-Host 'To unlock Tell, enable Ultimate Marksman on the server and all clients. The other 16 roles work without it. https://steamcommunity.com/sharedfiles/filedetails/?id=3775366853'
     if ($moved.Count) { Write-Host "Previous installation saved at $backupRoot" }
     Repair-AegisPanel
     Show-Dependencies
