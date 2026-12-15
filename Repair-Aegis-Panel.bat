@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "DARTFORD_INSTALLER=%~f0"
-set "DARTFORD_HEADER_BYTES=0000017295"
+set "DARTFORD_HEADER_BYTES=0000018296"
 set "DARTFORD_INPUT_ZIP=%~1"
 set "DARTFORD_INSTALL_QUIET=0"
 set "DARTFORD_LEGACY_SERVER=0"
@@ -22,8 +22,8 @@ exit /b %DARTFORD_RESULT%
 # Embedded as plain text in Install-In-Ancient-Time.bat by the release builder.
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = [IO.Path]::Combine($PSHOME,'Modules') + ';' + $env:PSModulePath
-$version = '1.3.12'
-$expected = '6681c3323d2fe98adefed12f5667cfeb311840a4269d8ca4aaf7e07f2d54e5b5'
+$version = '1.3.13'
+$expected = '33d46105e439f26779fed69f93f24c355d15ae8134621c9c4bea76101e472781'
 $quiet = $env:DARTFORD_INSTALL_QUIET -eq '1'
 $configDir = if ($env:ZOMBOID_CACHEDIR) { $env:ZOMBOID_CACHEDIR } else { Join-Path $env:USERPROFILE 'Zomboid' }
 $configDir = [IO.Path]::GetFullPath($configDir)
@@ -263,6 +263,13 @@ try {
     if ($info -notcontains 'id=InAncientTime' -or $info -notcontains "modversion=$version") { throw 'Unexpected map identity or version.' }
     $map = Join-Path $payload '42/media/maps/In Ancient Time'
     if (!(Test-Path -LiteralPath (Join-Path $map 'worldmap.xml.bin'))) { throw 'Missing compiled map.' }
+    # Both clients and dedicated hosts get the same registered occupation IDs.
+    $media = Join-Path $payload '42/media'
+    foreach ($relative in @('registries.lua','scripts/IATOccupations.txt','lua/shared/IATProfessionFramework.lua','lua/shared/IATRoleOrder.lua','lua/shared/IATRoleText.lua','lua/shared/Translate/EN/UI.json','lua/client/IATOccupationMenu.lua','lua/client/IATSkeletonMenu.lua','lua/shared/TimedActions/IATSmashSkeleton.lua')) {
+        if (![IO.File]::Exists((Join-Path $media $relative))) { throw "Incomplete map package. Missing $relative" }
+    }
+    $registered = [regex]::Matches([IO.File]::ReadAllText((Join-Path $media 'registries.lua')), 'CharacterProfession\.register\("iat:iat_[a-z]+"\)')
+    if ($registered.Count -ne 11) { throw 'Expected all eleven In Ancient Time occupations.' }
     $names = @('DartfordLoadTime','AnimalPopulationFix')
     foreach ($name in $names) {
         $base = Join-Path $stage $name
@@ -302,6 +309,7 @@ try {
         throw
     }
     Write-Host "Installed In Ancient Time, Dartford Load Time and Animal Population Fix."
+    Write-Host 'The Build 42 occupation framework and 11 survivor roles are included in the map. Leave the old 10 Years Later Occupations and Profession Framework mods disabled.'
     if ($moved.Count) { Write-Host "Previous installation saved at $backupRoot" }
     Repair-AegisPanel
     Show-Dependencies
