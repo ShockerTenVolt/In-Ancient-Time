@@ -22,8 +22,8 @@ exit /b %DARTFORD_RESULT%
 # Embedded as plain text in Install-In-Ancient-Time.bat by the release builder.
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = [IO.Path]::Combine($PSHOME,'Modules') + ';' + $env:PSModulePath
-$version = '1.3.16'
-$expected = 'ed8758d2b7fad3077ee9fc0a57f9110540e9bf807864d8fc0b9a9ee3ebef4722'
+$version = '1.3.17'
+$expected = '685d7cb792a34f6063bdd8bed6a3ec365c843e30d1713635bbad1c0e12a8026f'
 $quiet = $env:DARTFORD_INSTALL_QUIET -eq '1'
 $configDir = if ($env:ZOMBOID_CACHEDIR) { $env:ZOMBOID_CACHEDIR } else { Join-Path $env:USERPROFILE 'Zomboid' }
 $configDir = [IO.Path]::GetFullPath($configDir)
