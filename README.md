@@ -2,11 +2,47 @@
 
 A multiplayer Project Zomboid Build 42 map of Dartford, Kent, two centuries after the bombs fell in 2014.
 
-## Install version 1.3.7
+## Install version 1.3.11
+
+### Homes, yards and footpaths
+
+Look for back doors in kitchens, living rooms and halls. Some previously single-exit homes now open into their gardens. Four industrial yards have working pedestrian gates. Worn ground leads to entrances and joins up short gaps in trails. Indoors, beds and tables leave more room at thresholds and stairs. Workshops have tools on the walls, pubs have dartboards and clinics have charts.
+
+Update the server and clients together. Back up existing worlds. Saved chunks may keep their old layout, so start a fresh world to see every change.
+
+### Earlier changes in 1.3.10
+
+### Collecting roof runoff
+
+Build or place an open rain collector, barrel or amphora on the outdoor square at the foot of a downpipe. At a warehouse, stand on the outside of the wall. No tools or special connection action are needed once the collector is in place.
+
+An intact pipe contributes three extra shares of rain while its area is loaded, for about four times the normal collection rate. Snow contributes half as much as rain. Treat the water before drinking. A missing pipe section, a closed lid or moving the collector away stops the extra flow. The waterworks panel has no control over rain.
+
+Use matching files on the server and clients. Existing worlds can use the new behaviour where the pipes still exist. No cell reset is required.
+
+### Earlier changes in 1.3.9
+
+### Overgrowth
+
+Moss, plantain and grass break through tarmac. Brambles and ferns collect along garden boundaries. Look for lichen, stonecrop and trailing growth on bare masonry. These are static details painted at the map's existing resolution. They use the current texture page and introduce no additional scripts or dependencies. Gates, road widths, hills, building access, camp layouts, loot and NPC behaviour are unchanged.
+
+This release adds plants across 626 cells. Server and clients should use matching files. Keep a backup of existing worlds. Already visited cells may keep their saved appearance.
+
+### Earlier changes in 1.3.8
+
+### Street and interior repairs
+
+This release updates 576 cells in Dartford. The new details include 5,786 entrance surrounds, planting beside 5,974 front walks and hanging baskets on 27 shopfronts. Look for the shared stone forecourt on Spital Street, where the pavement now meets the recessed shops. The new artwork fits on the same texture page as the existing window surrounds.
+
+The map restores 360 short connections to pavements and finishes 22,271 fence ends and corners. The interior pass covers 32,407 rooms. It corrects reversed beds, turns appliances towards open floor, gives unsupported sinks a pedestal where a suitable wall exists and varies kitchen, bathroom and shop tiles. Stock plumbing, containers, doors, glass, terrain heights and garden openings are retained.
+
+These are offline checks of map files. Install the matching map on server and clients. Back up an existing world before updating. Previously visited areas may retain their saved layout.
+
+### Earlier changes in 1.3.7
 
 ### Kent streets and shopping precinct
 
-This update refines 554 cells. Look for red brick arches, weathered bay surrounds, cast sills, tiled or boarded gables and coordinated roof finishes on terraces. The High Street has block paving, drains, railings at the Market Street end and continuous shop signs. The Priory sign has its missing first panel back. Inside the arcade, 28 smaller signs now sit clear of their door frames. Short flagstone walks link more doors and drives to the pavement.
+Version 1.3.7 refined 554 cells. Look for red brick arches, weathered bay surrounds, cast sills, tiled or boarded gables and coordinated roof finishes on terraces. The High Street has block paving, drains, railings at the Market Street end and continuous shop signs. The Priory sign has its missing first panel back. Inside the arcade, 28 smaller signs now sit clear of their door frames. Short flagstone walks link more doors and drives to the pavement.
 
 Interior changes include splashbacks in 6,632 fitted kitchenettes, washable finishes in clinical areas and replacement finishes for industrial, school and public halls. Four styles of window surround retain the original glass and damage states. The new textures and depth maps install automatically with the map. Keep 10 Years Later enabled for its own damage effects.
 
@@ -14,7 +50,7 @@ These changes were checked against native map and tile files offline. The eight 
 
 ### Houses, shopfronts and garden boundaries
 
-This build brings 3,689 houses closer to their streets and extends 15 High Street shop bays. The M map follows the new building footprints. Look for weathered Kent brick, tile hanging, weatherboard, fitted chimneys, downpipes, patterned front paths, paved drives and room-specific interior finishes.
+Version 1.3.6 brought 3,689 houses closer to their streets and extended 15 High Street shop bays. The M map follows the new building footprints. Look for weathered Kent brick, tile hanging, weatherboard, fitted chimneys, downpipes, patterned front paths, paved drives and room-specific interior finishes.
 
 Window glass, including the David Lloyd and shop parade panes, can break and be cleared. Doors and windows still use the game's interactive objects so the required 10 Years Later mod can apply its own damage and barricade settings. The new garden gates open where a solid panel would have blocked private access.
 

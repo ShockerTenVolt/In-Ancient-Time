@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "DARTFORD_INSTALLER=%~f0"
-set "DARTFORD_HEADER_BYTES=0000017294"
+set "DARTFORD_HEADER_BYTES=0000017295"
 set "DARTFORD_INPUT_ZIP=%~1"
 set "DARTFORD_INSTALL_QUIET=0"
 set "DARTFORD_LEGACY_SERVER=0"
@@ -22,8 +22,8 @@ exit /b %DARTFORD_RESULT%
 # Embedded as plain text in Install-In-Ancient-Time.bat by the release builder.
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = [IO.Path]::Combine($PSHOME,'Modules') + ';' + $env:PSModulePath
-$version = '1.3.7'
-$expected = 'fe930b2c24e1619295b137bde41423ca95ccde575237d2f4f78eddfb430422f9'
+$version = '1.3.11'
+$expected = '0cd3d99dfccc9f57088aa82430c6b1d666777ec4fe7bf1b28505b5616c48f129'
 $quiet = $env:DARTFORD_INSTALL_QUIET -eq '1'
 $configDir = if ($env:ZOMBOID_CACHEDIR) { $env:ZOMBOID_CACHEDIR } else { Join-Path $env:USERPROFILE 'Zomboid' }
 $configDir = [IO.Path]::GetFullPath($configDir)
