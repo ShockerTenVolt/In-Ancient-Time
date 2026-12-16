@@ -1,12 +1,20 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "DARTFORD_INSTALLER=%~f0"
-set "DARTFORD_HEADER_BYTES=0000032364"
+set "DARTFORD_HEADER_BYTES=0000043887"
 set "DARTFORD_INPUT_ZIP=%~1"
 set "DARTFORD_INSTALL_QUIET=0"
 set "DARTFORD_LEGACY_SERVER=0"
 set "DARTFORD_REPAIR_AP=0"
 set "DARTFORD_SHADOWS_ONLY=1"
+set "IAT_PZO_ONLY=0"
+set "IAT_CHECK_ONLY=0"
+set "IAT_OFFLINE=0"
+if /i "%~1"=="/pzo" set "IAT_PZO_ONLY=1"
+if /i "%~1"=="/check" set "IAT_CHECK_ONLY=1"
+if /i "%~1"=="/offline" set "IAT_OFFLINE=1"
+if /i "%~1"=="/offline" set "DARTFORD_INPUT_ZIP="
+if /i "%~2"=="/offline" set "IAT_OFFLINE=1"
 if /i "%~1"=="/graphics" set "DARTFORD_SHADOWS_ONLY=1"
 if /i "%~1"=="/aegis" set "DARTFORD_REPAIR_AP=1"
 if /i "%~2"=="/aegis" set "DARTFORD_REPAIR_AP=1"
@@ -18,7 +26,7 @@ if /i "%~1"=="/quiet" set "DARTFORD_INSTALL_QUIET=1"
 if /i "%~2"=="/quiet" set "DARTFORD_INSTALL_QUIET=1"
 powershell.exe -NoLogo -NoProfile -STA -Command "try { $n=[int]$env:DARTFORD_HEADER_BYTES; $f=[IO.File]::OpenRead($env:DARTFORD_INSTALLER); try { $r=[IO.BinaryReader]::new($f); $t=[Text.Encoding]::ASCII.GetString($r.ReadBytes($n)) } finally { $f.Dispose() }; $p=[regex]::Split($t,'(?m)^# DARTFORD INSTALLER PAYLOAD\r?$'); if($p.Count -ne 2){throw 'Installer is incomplete'}; & ([scriptblock]::Create($p[1])); exit 0 } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }"
 set "DARTFORD_RESULT=%ERRORLEVEL%"
-if "%DARTFORD_INSTALL_QUIET%"=="0" pause
+if "%DARTFORD_INSTALL_QUIET%"=="0" if not defined IAT_VERIFIED_CHILD if "%IAT_CHECK_ONLY%"=="0" pause
 exit /b %DARTFORD_RESULT%
 # DARTFORD INSTALLER PAYLOAD
 # Embedded as plain text in Install-In-Ancient-Time.bat by the release builder.
@@ -268,6 +276,7 @@ function Install-ShadowSetup {
     if (!$sm.Count -or !$zb.Count -or $needed.Count -or $patch) {
         Write-Host 'Missing files come from the authors on GitHub and are SHA-256 checked. Java mods run with your Windows account permissions.'
         if ((Read-Host 'Set up these client components now? [Y/n]') -notmatch '^(y(es)?)?$') { Write-Host 'Skipped. Run Install-Shadows.bat to add them later.'; return }
+        if (!$sm.Count -or !$zb.Count -or ($needed -contains $dll -and !(Test-ReleaseFile "$($zb[0])/libs/$dll" $dllHash))) { Get-ClientVersions }
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $tag=[guid]::NewGuid().ToString('N')
         $tmp=Join-Path $configDir "IAT-graphics-$tag"
@@ -368,6 +377,158 @@ function Install-ShadowSetup {
     Write-Host 'For a Steam multiplayer server use Workshop items 3619862853 and 3850957615. Do not subscribe a second time over local copies.'
 }
 
+# The release commit fixes the catalogue and its binaries to one snapshot.
+function Read-ReleaseJson([string]$Uri) {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    Invoke-RestMethod -Uri $Uri -Headers @{'User-Agent'='In-Ancient-Time-Setup';'Cache-Control'='no-cache'} -TimeoutSec 15 -ErrorAction Stop
+}
+function Get-IatCatalogue {
+    $repo='ShockerTenVolt/In-Ancient-Time'
+    $commit=(Read-ReleaseJson "https://api.github.com/repos/$repo/commits/main").sha
+    if ($commit -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid release commit.' }
+    $index=Read-ReleaseJson "https://raw.githubusercontent.com/$repo/$commit/installer.json"
+    if ($index.schema -ne 1 -or $index.mapVersion -notmatch '^\d+\.\d+\.\d+$' -or $index.zipSha256 -notmatch '^[a-f0-9]{64}$') { throw 'Invalid release catalogue.' }
+    [pscustomobject]@{Commit=$commit; Index=$index}
+}
+function Get-IatUpdate([string]$name,[string]$local) {
+    $catalogue=Get-IatCatalogue
+    $index=$catalogue.Index
+    $file=$index.files.$name
+    if ($file.sha256 -notmatch '^[a-f0-9]{64}$' -or [long]$file.size -lt 1000 -or [long]$file.size -gt 2GB) { throw 'Invalid installer file details.' }
+    if ([version]$index.mapVersion -lt [version]$version) { throw 'Local map is ahead of the published map. Refusing to downgrade.' }
+    $url = if ($name -eq 'Install-In-Ancient-Time.bat') {
+        "https://media.githubusercontent.com/media/ShockerTenVolt/In-Ancient-Time/$($catalogue.Commit)/$name"
+    } else { "https://raw.githubusercontent.com/ShockerTenVolt/In-Ancient-Time/$($catalogue.Commit)/$name" }
+    $same=([IO.FileInfo]$local).Length -eq [long]$file.size -and (Test-ReleaseFile $local $file.sha256)
+    [pscustomobject]@{Latest=$same; Tag=$index.mapVersion; Hash=$file.sha256; Size=$file.size; Uri=$url; Commit=$catalogue.Commit; Name=$name}
+}
+function Start-IatUpdate($release) {
+    $leaf='IAT-update-'+[guid]::NewGuid().ToString('N')
+    $root=[IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+    $dir=Join-Path $root $leaf
+    $next=Join-Path $dir $release.Name
+    [void][IO.Directory]::CreateDirectory($dir)
+    try {
+        Get-ReleaseFile $release.Uri $next $release.Hash
+        if (([IO.FileInfo]$next).Length -ne $release.Size -or !(Test-ReleaseFile $next $release.Hash)) { throw 'Update verification failed.' }
+        if ((Get-IatCatalogue).Commit -ne $release.Commit) { throw 'The release changed during download. Run the installer again.' }
+        $switches=@()
+        if ($env:DARTFORD_LEGACY_SERVER -eq '1') { $switches+='/legacy' }
+        if ($env:DARTFORD_SHADOWS_ONLY -eq '1') { $switches+='/graphics' }
+        if ($env:IAT_PZO_ONLY -eq '1') { $switches+='/pzo' }
+        Write-Host 'Verified the new installer. Continuing with the latest release.'
+        $env:IAT_VERIFIED_CHILD=$release.Hash
+        try {
+            & $next @switches | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "Updated installer exited with code $LASTEXITCODE" }
+        } finally { $env:IAT_VERIFIED_CHILD=$null }
+    } finally {
+        if ([IO.Path]::GetFileName($dir) -eq $leaf -and [IO.Directory]::Exists($dir)) {
+            if ([IO.File]::Exists($next)) { [IO.File]::Delete($next) }
+            [IO.Directory]::Delete($dir)
+        }
+    }
+}
+function Confirm-IatRelease {
+    $local=$env:DARTFORD_INSTALLER
+    if ($env:IAT_VERIFIED_CHILD -and (Test-ReleaseFile $local $env:IAT_VERIFIED_CHILD)) { return $true }
+    $name='Install-In-Ancient-Time.bat'
+    if (([IO.FileInfo]$local).Length -eq [long]$env:DARTFORD_HEADER_BYTES) {
+        if ($env:IAT_PZO_ONLY -eq '1') { $name='Install-PZO.bat' }
+        elseif ($env:DARTFORD_SHADOWS_ONLY -eq '1') { $name='Install-Shadows.bat' }
+    }
+    Write-Host "Checking $name against GitHub..."
+    try { $release=Get-IatUpdate $name $local }
+    catch {
+        if ($env:IAT_CHECK_ONLY -eq '1') { throw }
+        Write-Warning "Could not confirm the latest installer. $_"
+        if ($name -ne 'Install-In-Ancient-Time.bat' -or $env:IAT_PZO_ONLY -eq '1' -or $env:DARTFORD_SHADOWS_ONLY -eq '1') { throw 'Please retry with internet access.' }
+        if ((Read-Host 'Use this copy offline for the map only? [y/N]') -notmatch '^y(es)?$') { return $false }
+        $env:IAT_OFFLINE='1'
+        return $true
+    }
+    Write-Host "Local map $version. Latest published map $($release.Tag) ($($release.Commit.Substring(0,7)))."
+    if ($release.Latest) { Write-Host 'This installer matches the latest release.'; return $true }
+    Write-Host 'The published installer differs from this copy.'
+    if ($env:IAT_CHECK_ONLY -eq '1') { return $false }
+    if ($env:DARTFORD_INPUT_ZIP -and $env:DARTFORD_INPUT_ZIP -notin '/pzo','/graphics') { throw 'A custom ZIP was supplied. Obtain the matching release or run without the ZIP.' }
+    if ((Read-Host 'Download, verify and run the latest installer instead? [Y/n]') -match '^(y(es)?)?$') {
+        Start-IatUpdate $release
+    } else { Write-Host 'Stopped. Run with /offline to use the bundled map.' }
+    return $false
+}
+function Get-ClientVersions {
+    $sm=Read-ReleaseJson 'https://api.github.com/repos/smbprdz/PZ--SMB_SHADOW/releases/latest'
+    $zb=@((Read-ReleaseJson 'https://api.github.com/repos/zed-0xff/ZombieBuddy/releases?per_page=50') | Where-Object {
+        !$_.prerelease -and !$_.draft -and $_.tag_name -match '^v\d+\.\d+\.\d+$' -and $_.assets.name -contains 'ZombieBuddy.jar'
+    } | Sort-Object { [version]$_.tag_name.Substring(1) } -Descending)
+    if (!$zb.Count -or $sm.tag_name -notmatch '^v\d+\.\d+\.\d+$') { throw 'Could not identify the latest client releases.' }
+    Write-Host "Latest releases: SMB SHADOW $($sm.tag_name), ZombieBuddy $($zb[0].tag_name)."
+    if ($sm.tag_name -ne 'v0.4.3' -or $zb[0].tag_name -ne 'v2.3.4') { throw 'The client releases changed. Use the current Workshop editions or a refreshed installer. No outdated components were downloaded.' }
+}
+function Get-PzoRelease {
+    $r=Read-ReleaseJson 'https://api.github.com/repos/prop11/PZO-Launcher/releases/latest'
+    if ($r.draft -or $r.prerelease -or $r.tag_name -notmatch '^v\d+(\.\d+){1,3}$') { throw 'No stable PZO release found.' }
+    $files=@{}
+    foreach ($n in 'PZO-Setup.zip','PZOptimEngine.jar') {
+        $a=@($r.assets|Where-Object { $_.name -ceq $n })
+        $url="https://github.com/prop11/PZO-Launcher/releases/download/$($r.tag_name)/$n"
+        if ($a.Count -ne 1 -or $a[0].browser_download_url -cne $url -or $a[0].digest -notmatch '^sha256:[a-f0-9]{64}$' -or $a[0].size -le 0 -or $a[0].size -gt 100MB) { throw "Incomplete PZO release metadata for $n" }
+        $files[$n]=[pscustomobject]@{Url=$url;Hash=$a[0].digest.Substring(7);Size=$a[0].size}
+    }
+    Write-Host "Latest PZO for Windows: $($r.tag_name)"
+    [pscustomobject]@{Tag=$r.tag_name;Files=$files}
+}
+function Install-PzoClient([string]$game) {
+    Assert-DirectoryPath $game
+    Assert-DirectoryPath "$game/Installer_Backups"
+    Assert-DirectoryPath "$configDir/Lua"
+    foreach ($n in 'ProjectZomboid64.json','ProjectZomboid64.bat','projectzomboid.jar','ProjectZomboid64.exe','jre64/bin/java.exe') {
+        if (![IO.File]::Exists("$game/$n")) { throw "Missing required PZO game file $n" }
+    }
+    $rel=Get-PzoRelease
+    $jar='PZOptimEngine.jar'
+    $setup='PZO-Setup.zip'
+    $leaf='IAT-pzo-'+[guid]::NewGuid().ToString('N')
+    $dir=Join-Path ([IO.Path]::GetTempPath()) $leaf
+    [void][IO.Directory]::CreateDirectory($dir)
+    try {
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        Get-ReleaseFile $rel.Files[$setup].Url "$dir/$setup" $rel.Files[$setup].Hash
+        $bin=Join-Path $dir 'official'
+        [IO.Compression.ZipFile]::ExtractToDirectory("$dir/$setup",$bin)
+        if (![IO.File]::Exists("$bin/pzo_windows_setup.ps1") -or ![IO.File]::Exists("$bin/pzo_windows_core.ps1")) { throw 'Unknown PZO setup layout.' }
+        if (Test-ReleaseFile "$game/$jar" $rel.Files[$jar].Hash) {
+            [IO.File]::Copy("$game/$jar","$bin/$jar")
+        } else { Get-ReleaseFile $rel.Files[$jar].Url "$bin/$jar" $rel.Files[$jar].Hash }
+        if (!(Test-ReleaseFile "$bin/$jar" $rel.Files[$jar].Hash)) { throw 'PZO engine did not verify.' }
+        $action=if ([IO.File]::Exists("$game/$jar")) { 'update' } else { 'install' }
+        Confirm-GameClosed
+        $ps=Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
+        & $ps -NoProfile -STA -File "$bin/pzo_windows_setup.ps1" -Game $game -UserData $configDir -Action $action -Mode both -Yes
+        if ($LASTEXITCODE -ne 0) { throw "Official PZO setup failed ($LASTEXITCODE)." }
+        $cfg=[IO.File]::ReadAllText("$game/ProjectZomboid64.json") | ConvertFrom-Json
+        $argsFile=[IO.File]::ReadAllText("$game/pzo-launcher.args")
+        if (!(Test-ReleaseFile "$game/$jar" $rel.Files[$jar].Hash) -or $cfg.mainClass -ne 'com/pzoptimizer/PZOEntrypoint' -or
+            $cfg.classpath -notcontains $jar -or $argsFile -notmatch 'com\.pzoptimizer\.PZOEntrypoint' -or
+            ![IO.File]::ReadAllText("$game/ProjectZomboid64.bat").Contains('pzo-launcher.args')) { throw 'PZO launcher verification failed. See Installer_Backups.' }
+        if ([IO.File]::Exists("$game/ZombieBuddy.jar") -and $cfg.classpath -notcontains 'ZombieBuddy.jar') { throw 'ZombieBuddy is missing from the PZO launcher.' }
+        Write-Host "PZO $($rel.Tag) verified on both Windows launchers."
+    } finally {
+        if ([IO.Path]::GetFileName($dir) -eq $leaf -and [IO.Directory]::Exists($dir)) { Remove-Item -LiteralPath $dir -Recurse -Force }
+    }
+}
+function Request-PzoSetup {
+    $games=@(foreach ($lib in (Get-SteamLibraries)) {
+        $path=Join-Path $lib 'steamapps/common/ProjectZomboid'
+        if ([IO.File]::Exists("$path/ProjectZomboid64.exe")) { $path }
+    })
+    if ($games.Count -ne 1) { throw 'PZO needs a single Steam installation of Project Zomboid.' }
+    Write-Host "Full PZO client setup for $($games[0])."
+    Write-Host 'Uses the official prop11 Windows installer to configure the runtime, memory and both launchers. Changes are backed up under Installer_Backups.'
+    if ((Read-Host 'Install or update PZO from GitHub? [Y/n]') -match '^(y(es)?)?$') { Install-PzoClient $games[0] }
+}
+
 
 function Show-Dependencies {
     $libraries = @(Get-SteamLibraries)
@@ -422,6 +583,12 @@ function Confirm-GameClosed {
     if ($servers | Where-Object { $_.CommandLine -match 'zombie\.(network\.GameServer|gameStates\.MainScreenState)' }) { throw 'Stop Project Zomboid and its dedicated server before updating their map.' }
 }
 try {
+    if ($env:IAT_CHECK_ONLY -eq '1') {
+        [void](Confirm-IatRelease)
+        [void](Get-PzoRelease)
+        Get-ClientVersions
+        return
+    }
     Confirm-GameClosed
     $repairOnly = $env:DARTFORD_REPAIR_AP -eq '1'
     if ($repairOnly) {
@@ -429,8 +596,16 @@ try {
         Repair-AegisPanel
         return
     }
+    $offline=$env:IAT_OFFLINE -eq '1' -or $quiet
+    if (!$offline -and !(Confirm-IatRelease)) { return }
+    $offline=$env:IAT_OFFLINE -eq '1' -or $quiet
+    if ($env:IAT_PZO_ONLY -eq '1') {
+        if ($offline) { throw 'Run PZO setup online and interactively.' }
+        Request-PzoSetup
+        return
+    }
     if ($env:DARTFORD_SHADOWS_ONLY -eq '1') {
-        if ($quiet) { throw 'Run shadow setup interactively to review the Java components.' }
+        if ($offline) { throw 'Run shadow setup online and interactively to review the Java components.' }
         Install-ShadowSetup
         return
     }
@@ -526,10 +701,12 @@ try {
     Write-Host 'To unlock Tell, enable Ultimate Marksman on the server and all clients. The other 16 roles work without it. https://steamcommunity.com/sharedfiles/filedetails/?id=3775366853'
     if ($moved.Count) { Write-Host "Previous installation saved at $backupRoot" }
     Repair-AegisPanel
-    if (!$quiet) {
+    if (!$offline) {
         try { Install-ShadowSetup }
         catch { Write-Warning "The map is installed. Shadow setup incomplete: $_ Run Install-Shadows.bat to retry." }
-    } else { Write-Host 'Quiet mode skips downloads. Run Install-Shadows.bat for SMB SHADOW and ZombieBuddy.' }
+        try { Request-PzoSetup }
+        catch { Write-Warning "The map is installed. PZO setup incomplete: $_ Run Install-PZO.bat to retry." }
+    } else { Write-Host 'Offline or quiet install. No version check or external downloads.'; $quiet=$true }
     Show-Dependencies
     Write-Host 'Enable Medieval Z by Nik, the three tile dependencies and ZombieBuddy before In Ancient Time. Enable Dartford Load Time and Animal Population Fix. Approve ancienttime.airwaves for menu music, dead radios and silent TV channels. Restart the game after enabling the map.'
 } finally {
