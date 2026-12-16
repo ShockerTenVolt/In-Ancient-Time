@@ -1,11 +1,13 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "DARTFORD_INSTALLER=%~f0"
-set "DARTFORD_HEADER_BYTES=0000018946"
+set "DARTFORD_HEADER_BYTES=0000032364"
 set "DARTFORD_INPUT_ZIP=%~1"
 set "DARTFORD_INSTALL_QUIET=0"
 set "DARTFORD_LEGACY_SERVER=0"
 set "DARTFORD_REPAIR_AP=1"
+set "DARTFORD_SHADOWS_ONLY=0"
+if /i "%~1"=="/graphics" set "DARTFORD_SHADOWS_ONLY=1"
 if /i "%~1"=="/aegis" set "DARTFORD_REPAIR_AP=1"
 if /i "%~2"=="/aegis" set "DARTFORD_REPAIR_AP=1"
 if /i "%~1"=="/legacy" set "DARTFORD_INPUT_ZIP="
@@ -52,7 +54,7 @@ function Get-SteamLibraries {
             $libraries += [regex]::Matches([IO.File]::ReadAllText($vdf), '"path"\s+"([^"]+)"') | ForEach-Object { $_.Groups[1].Value.Replace('\\','\') }
         }
     }
-    return @($libraries | Select-Object -Unique)
+    return @($libraries | ForEach-Object { [IO.Path]::GetFullPath($_).TrimEnd('\') } | Sort-Object -Unique)
 }
 
 function Get-AegisDigest([string] $text) {
@@ -170,6 +172,203 @@ function Repair-AegisPanel {
     if (!$repaired -and $repairOnly) { throw 'No compatible Aegis Panel installation found.' }
 }
 
+# Client components only. Never change Steam subscriptions, server lists or Java approvals.
+function Test-ReleaseFile($path,$sha) {
+    return ([IO.File]::Exists($path) -and (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -eq $sha)
+}
+function Get-ReleaseFile($url,$path,$sha) {
+    Write-Host ("Downloading " + [IO.Path]::GetFileName($path) + " from GitHub...")
+    $client = New-Object Net.WebClient
+    try {
+        $client.Headers['User-Agent']='In-Ancient-Time-Setup'
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        $client.DownloadFile($url,$path)
+    } finally { $client.Dispose() }
+    if (!(Test-ReleaseFile $path $sha)) { throw "Unrecognised download for $url. Nothing from it was installed." }
+}
+function Find-GraphicsMod($roots,$id) {
+    foreach ($root in $roots) {
+        if (![IO.Directory]::Exists($root)) { continue }
+        foreach ($folder in [IO.Directory]::GetDirectories($root)) {
+            foreach ($part in '42','42.0','common','') {
+                $file = [IO.Path]::Combine($folder,$part,'mod.info')
+                if ([IO.File]::Exists($file) -and [IO.File]::ReadAllText($file) -match ('(?im)^\s*id\s*=\s*'+[regex]::Escape($id)+'\s*$')) {
+                    $folder
+                    break
+                }
+            }
+        }
+    }
+}
+function Install-ShadowSetup {
+    $libraries = @(Get-SteamLibraries)
+    $games = @(foreach ($lib in $libraries) {
+        $directory = Join-Path $lib 'steamapps/common/ProjectZomboid'
+        if ([IO.File]::Exists("$directory/ProjectZomboid64.exe") -and [IO.File]::Exists("$directory/ProjectZomboid64.json")) { $directory }
+    })
+    $games = @($games | Select-Object -Unique)
+    if ($games.Count -ne 1) { throw 'Could not identify a single Steam game folder. Check Steam storage or use Workshop items 3619862853 and 3850957615.' }
+    $game = $games[0]
+    $modsDir = Join-Path $configDir 'mods'
+    Assert-DirectoryPath $game
+    Assert-DirectoryPath $modsDir
+    $zRoots = @($modsDir)
+    $sRoots = @($modsDir)
+    foreach ($lib in $libraries) {
+        $zRoots += Join-Path $lib 'steamapps/workshop/content/108600/3619862853/mods'
+        $sRoots += Join-Path $lib 'steamapps/workshop/content/108600/3850957615/mods'
+    }
+    $zb = @(Find-GraphicsMod $zRoots 'ZombieBuddy')
+    $sm = @(Find-GraphicsMod $sRoots 'SMB_SHADOW')
+    if ($zb.Count -gt 1 -or $sm.Count -gt 1) { throw 'Multiple local or Workshop copies found. Keep one copy each of ZombieBuddy and SMB SHADOW.' }
+    $jarHash='eb79b9876332010733a8e0d7ce4fe0377846059a9e28859029e2a0fb449f6cf2'
+    $dllHash='c2ae9335e717ee24b2f4a40d1a3bf77f1519762a72a0459e766a2bbafc077f6c'
+    $smHash='28621f26c10e37275763114ad88af0ecfdcf0b4962575a81142b69d8d807afb4'
+    $jar='ZombieBuddy.jar'; $dll='zbNative.dll'
+    $hashes=@{'ZombieBuddy.jar'=$jarHash;'zbNative.dll'=$dllHash}
+    $jsonName='ProjectZomboid64.json'
+    $settings = [IO.File]::ReadAllText("$game/$jsonName")
+    $cfg = $settings | ConvertFrom-Json
+    $hook = $settings -match '(?i)-agentlib:zbNative|-javaagent:.*?ZombieBuddy\.jar|-agentpath:.*?zbNative\.dll'
+    $external = $cfg.mainClass -match 'PZOEntrypoint' -and $cfg.classpath -contains $jar
+    $originalHash = (Get-FileHash -LiteralPath "$game/$jsonName").Hash
+    if ($sm.Count -and !(Test-ReleaseFile "$($sm[0])/42/media/java/SMB_SHADOW.jar" $smHash)) {
+        throw "Existing SMB SHADOW differs from 0.4.3. Left it untouched. Check $($sm[0]) and update through its source."
+    }
+    if ($zb.Count -and !(Test-ReleaseFile "$($zb[0])/libs/$jar" $jarHash)) {
+        throw "Existing ZombieBuddy differs from 2.3.4. Update it through its source first. https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853"
+    }
+    $needed=@()
+    $old=@{}
+    foreach ($name in $jar,$dll) {
+        $file = Join-Path $game $name
+        if (Test-ReleaseFile $file $hashes[$name]) { continue }
+        if ([IO.File]::Exists($file)) {
+            $old[$name]=(Get-FileHash -LiteralPath $file).Hash
+            if ($name -ne $jar -or $old[$name] -ne 'c000c1ab79873314db73f53b971ae004272aa145c03a0a42f1a61279c54837fe') {
+                throw "Different $name found. Kept it unchanged. Check the official updater at https://github.com/zed-0xff/ZombieBuddy/releases"
+            }
+        }
+        $needed += $name
+    }
+    if ([IO.File]::Exists("$game/ZombieBuddy.jar.new")) { throw 'A ZombieBuddy update is pending. Finish that update before installing.' }
+    $patch = !$hook -and !$external -and $cfg.mainClass -match '^zombie[./]gameStates[./]MainScreenState$' -and $settings -match '"vmArgs"\s*:\s*\['
+    $missingHook = !$hook -and !$external
+    if ($patch -and [IO.File]::Exists("$game/$jar") -and [IO.File]::Exists("$game/$dll")) {
+        # A working Steam launch option cannot be inferred from game files alone.
+        $patch = (Read-Host 'ZombieBuddy files exist. Add the normal launcher hook only if you have no Steam launch option for ZombieBuddy? [y/N]') -match '^y(es)?$'
+    }
+    Write-Host 'Client lighting | SMB SHADOW 0.4.3 by SIMBAproduz and ZombieBuddy 2.3.4 by Zed'
+    Write-Host "Game: $game"
+    if ($sm.Count) { Write-Host 'Found SMB SHADOW 0.4.3.' } else { Write-Host "Add SMB_SHADOW to $modsDir" }
+    if ($zb.Count) { Write-Host 'Found ZombieBuddy 2.3.4.' } else { Write-Host "Add ZombieBuddy to $modsDir" }
+    if ($needed.Count) { Write-Host ("Install game files: " + ($needed -join ', ')) }
+    if ($patch) { Write-Host 'Back up the standard launcher and add -agentlib:zbNative to ProjectZomboid64.json. Leave Steam launch options and alternate launchers alone.' }
+    if ($external) { Write-Host 'Preserving PZOptimEngine configuration. Check the ZombieBuddy version on the game menu.' }
+    if (!$sm.Count -or !$zb.Count -or $needed.Count -or $patch) {
+        Write-Host 'Missing files come from the authors on GitHub and are SHA-256 checked. Java mods run with your Windows account permissions.'
+        if ((Read-Host 'Set up these client components now? [Y/n]') -notmatch '^(y(es)?)?$') { Write-Host 'Skipped. Run Install-Shadows.bat to add them later.'; return }
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $tag=[guid]::NewGuid().ToString('N')
+        $tmp=Join-Path $configDir "IAT-graphics-$tag"
+        $save=Join-Path $configDir "DartfordBackups/Graphics-$tag"
+        Assert-DirectoryPath $save
+        [void][IO.Directory]::CreateDirectory($modsDir)
+        [void][IO.Directory]::CreateDirectory($tmp)
+        $newMods=@();$written=@();$temps=@()
+        try {
+            $libs=Join-Path $tmp 'libs'
+            [void][IO.Directory]::CreateDirectory($libs)
+            if (!$sm.Count) {
+                $rev='62e20ae7254073faa486c6a2d18ea05f3c61a044'
+                Get-ReleaseFile "https://codeload.github.com/smbprdz/PZ--SMB_SHADOW/zip/$rev" "$tmp/smb.zip" '2f3afc49988e95faee51d1fd23a01424be7c93e2a86fa0375c2ff09dde0d0767'
+                [IO.Compression.ZipFile]::ExtractToDirectory("$tmp/smb.zip","$tmp/shadow")
+                $from="$tmp/shadow/PZ--SMB_SHADOW-$rev"
+                [IO.Directory]::Move("$from/Contents/mods/SMB_SHADOW","$tmp/SMB_SHADOW")
+                [void][IO.Directory]::CreateDirectory("$tmp/SMB_SHADOW/common")
+                [IO.File]::Copy("$from/LICENSE","$tmp/SMB_SHADOW/LICENSE")
+                if (!(Test-ReleaseFile "$tmp/SMB_SHADOW/42/media/java/SMB_SHADOW.jar" $smHash)) { throw 'Shadow JAR mismatch.' }
+            }
+            if (!$zb.Count) {
+                $rev='9a08a542cfb55f7c8f4973a545639430b3c601ee'
+                Get-ReleaseFile "https://codeload.github.com/zed-0xff/ZombieBuddy/zip/$rev" "$tmp/zb.zip" 'd50f2c870a5bb34d1b207c9ecfaab3de911bde4863222356f221016f552e0a07'
+                [IO.Compression.ZipFile]::ExtractToDirectory("$tmp/zb.zip","$tmp/framework")
+                $from="$tmp/framework/ZombieBuddy-$rev"
+                [void][IO.Directory]::CreateDirectory("$tmp/ZombieBuddy")
+                foreach ($n in '42','common') { [IO.Directory]::Move("$from/$n","$tmp/ZombieBuddy/$n") }
+                [IO.File]::Copy("$from/LICENSE.txt","$tmp/ZombieBuddy/LICENSE.txt")
+                $libs="$tmp/ZombieBuddy/libs"
+                [void][IO.Directory]::CreateDirectory($libs)
+            }
+            foreach ($name in $jar,$dll) {
+                if ($zb.Count -and $needed -notcontains $name) { continue }
+                $known=if ($zb.Count) { "$($zb[0])/libs/$name" } else { "$game/$name" }
+                if (Test-ReleaseFile $known $hashes[$name]) { [IO.File]::Copy($known,"$libs/$name") }
+                else {
+                    $release=if ($name -eq $dll) { 'v2.3.3' } else { 'v2.3.4' }
+                    Get-ReleaseFile "https://github.com/zed-0xff/ZombieBuddy/releases/download/$release/$name" "$libs/$name" $hashes[$name]
+                }
+            }
+            if ($patch) {
+                $rx=[regex]'"vmArgs"\s*:\s*\['
+                $arg='"-agentlib:zbNative"'
+                if (@($cfg.vmArgs).Count) { $arg+=',' }
+                $new=$rx.Replace($settings,('$0'+$arg),1)
+                $parsed=$new | ConvertFrom-Json
+                if ($parsed.vmArgs[0] -ne '-agentlib:zbNative' -or $parsed.vmArgs.Count -ne ($cfg.vmArgs.Count+1)) { throw 'Launcher validation failed.' }
+                [IO.File]::WriteAllText("$libs/$jsonName",$new,[Text.UTF8Encoding]::new($false))
+                $old[$jsonName]=$originalHash
+                $hashes[$jsonName]=(Get-FileHash -LiteralPath "$libs/$jsonName").Hash
+                $needed+=$jsonName
+            }
+            Confirm-GameClosed
+            foreach ($name in $needed) {
+                $dest="$game/$name";$file="$dest.$tag.tmp"
+                if ($old.ContainsKey($name)) {
+                    if (!(Test-ReleaseFile $dest $old[$name]) -or ((Get-Item -LiteralPath $dest).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw "Changed launcher file: $name" }
+                    [void][IO.Directory]::CreateDirectory($save)
+                    [IO.File]::Copy($dest,"$save/$name")
+                }
+                [IO.File]::Copy("$libs/$name",$file);$temps+=$file
+                if (!(Test-ReleaseFile $file $hashes[$name])) { throw "Copy mismatch for $name" }
+            }
+            foreach ($id in 'ZombieBuddy','SMB_SHADOW') {
+                if ([IO.Directory]::Exists("$tmp/$id")) {
+                    if ([IO.File]::ReadAllLines("$tmp/$id/42/mod.info") -notcontains "id=$id") { throw "Invalid mod identity for $id" }
+                    [IO.Directory]::Move("$tmp/$id","$modsDir/$id");$newMods+=$id
+                }
+            }
+            foreach ($name in $needed) {
+                $dest="$game/$name";$file="$dest.$tag.tmp"
+                if ($old.ContainsKey($name)) {
+                    if (!(Test-ReleaseFile $dest $old[$name])) { throw "$name changed during setup." }
+                    [IO.File]::Replace($file,$dest,[NullString]::Value)
+                } else { [IO.File]::Move($file,$dest) }
+                $written+=$name
+                if (!(Test-ReleaseFile $dest $hashes[$name])) { throw "Failed to verify $name" }
+            }
+            if ($old.Count) { Write-Host "Original game files saved in $save" }
+            if ($patch) { $missingHook=$false }
+        } catch {
+            foreach ($name in $written) {
+                if (Test-ReleaseFile "$game/$name" $hashes[$name]) {
+                    if ($old.ContainsKey($name)) { [IO.File]::Copy("$save/$name","$game/$name",$true) }
+                    else { [IO.File]::Delete("$game/$name") }
+                }
+            }
+            foreach ($id in $newMods) { [IO.Directory]::Move("$modsDir/$id","$tmp/$id") }
+            throw
+        } finally {
+            foreach ($file in $temps) { if ([IO.File]::Exists($file)) { [IO.File]::Delete($file) } }
+            if ([IO.Path]::GetDirectoryName($tmp) -eq $configDir -and [IO.Path]::GetFileName($tmp) -eq "IAT-graphics-$tag") { Remove-Item -LiteralPath $tmp -Recurse -Force }
+        }
+    }
+    if ($missingHook) { Write-Host 'Check that your existing launcher loads ZombieBuddy. For Steam, add -agentlib:zbNative -- only if no other loader is active.' }
+    Write-Host 'Client files ready. Enable ZombieBuddy and SMB SHADOW in Mods. Review the Java approval prompt, then restart. Shadow quality is in Options > Mods > SMB SHADOW.'
+    Write-Host 'For a Steam multiplayer server use Workshop items 3619862853 and 3850957615. Do not subscribe a second time over local copies.'
+}
+
+
 function Show-Dependencies {
     $libraries = @(Get-SteamLibraries)
     $required = @(
@@ -217,14 +416,22 @@ function Show-Dependencies {
     }
 }
 
-try {
+function Confirm-GameClosed {
     if (Get-Process -Name ProjectZomboid64,ProjectZomboid64Debug,ProjectZomboid -ErrorAction SilentlyContinue) { throw 'Close Project Zomboid before installing the map.' }
     $servers = Get-CimInstance Win32_Process -Filter "Name='java.exe' OR Name='javaw.exe'" -ErrorAction Stop
     if ($servers | Where-Object { $_.CommandLine -match 'zombie\.(network\.GameServer|gameStates\.MainScreenState)' }) { throw 'Stop Project Zomboid and its dedicated server before updating their map.' }
+}
+try {
+    Confirm-GameClosed
     $repairOnly = $env:DARTFORD_REPAIR_AP -eq '1'
     if ($repairOnly) {
         Write-Host "Checking Aegis Panel storage. No map or save files will be replaced."
         Repair-AegisPanel
+        return
+    }
+    if ($env:DARTFORD_SHADOWS_ONLY -eq '1') {
+        if ($quiet) { throw 'Run shadow setup interactively to review the Java components.' }
+        Install-ShadowSetup
         return
     }
     Write-Host "Installing In Ancient Time $version for Project Zomboid Build 42."
@@ -319,6 +526,10 @@ try {
     Write-Host 'To unlock Tell, enable Ultimate Marksman on the server and all clients. The other 16 roles work without it. https://steamcommunity.com/sharedfiles/filedetails/?id=3775366853'
     if ($moved.Count) { Write-Host "Previous installation saved at $backupRoot" }
     Repair-AegisPanel
+    if (!$quiet) {
+        try { Install-ShadowSetup }
+        catch { Write-Warning "The map is installed. Shadow setup incomplete: $_ Run Install-Shadows.bat to retry." }
+    } else { Write-Host 'Quiet mode skips downloads. Run Install-Shadows.bat for SMB SHADOW and ZombieBuddy.' }
     Show-Dependencies
     Write-Host 'Enable Medieval Z by Nik, the three tile dependencies and ZombieBuddy before In Ancient Time. Enable Dartford Load Time and Animal Population Fix. Approve ancienttime.airwaves for menu music, dead radios and silent TV channels. Restart the game after enabling the map.'
 } finally {

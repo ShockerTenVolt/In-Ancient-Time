@@ -1,3 +1,4 @@
 Install-In-Ancient-Time.bat filter=lfs diff=lfs merge=lfs -text
 In-Ancient-Time.zip filter=lfs diff=lfs merge=lfs -text
 Repair-Aegis-Panel.bat -text
+Install-Shadows.bat -text
