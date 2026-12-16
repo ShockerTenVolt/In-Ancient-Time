@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "DARTFORD_INSTALLER=%~f0"
-set "DARTFORD_HEADER_BYTES=0000043887"
+set "DARTFORD_HEADER_BYTES=0000044124"
 set "DARTFORD_INPUT_ZIP=%~1"
 set "DARTFORD_INSTALL_QUIET=0"
 set "DARTFORD_LEGACY_SERVER=0"
@@ -32,8 +32,8 @@ exit /b %DARTFORD_RESULT%
 # Embedded as plain text in Install-In-Ancient-Time.bat by the release builder.
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = [IO.Path]::Combine($PSHOME,'Modules') + ';' + $env:PSModulePath
-$version = '1.3.21'
-$expected = '31f32cf8be2283be9a7f6e984a173c992b1c46fa8b09fb6f1c76ad2c7b1314c8'
+$version = '1.3.22'
+$expected = '601b61ac3ff61700517f70919b1a67760a414ffac049d518647088d99985b436'
 $quiet = $env:DARTFORD_INSTALL_QUIET -eq '1'
 $configDir = if ($env:ZOMBOID_CACHEDIR) { $env:ZOMBOID_CACHEDIR } else { Join-Path $env:USERPROFILE 'Zomboid' }
 $configDir = [IO.Path]::GetFullPath($configDir)
@@ -533,7 +533,7 @@ function Request-PzoSetup {
 function Show-Dependencies {
     $libraries = @(Get-SteamLibraries)
     $required = @(
-        @('ZombieBuddy','3619862853','ZombieBuddy for the map and its two Java helpers'),
+        @('ZombieBuddy','3619862853','ZombieBuddy for the map and its Java helpers'),
         @('MedievalZ','3661164291','Medieval Z by Nik for starting clothes'),
         @('UnofficialMappersCommunityTilePack','3628736763','Unofficial Mappers Community Tile Pack'),
         @('simonMDsTiles','2852704777',"Simon MD's Tiles"),
@@ -658,7 +658,7 @@ try {
     foreach ($role in @('templar','highwayman','architect','blooder','tell','serf')) {
         if (![IO.File]::Exists((Join-Path $media "textures/profession_iat_$role.png"))) { throw "Missing $role icon" }
     }
-    $names = @('DartfordLoadTime','AnimalPopulationFix')
+    $names = @('DartfordLoadTime','AnimalPopulationFix','IATAtmosphere')
     foreach ($name in $names) {
         $base = Join-Path $stage $name
         if ([IO.File]::ReadAllLines((Join-Path $base '42/mod.info')) -notcontains "id=$name" -or !(Test-Path -LiteralPath (Join-Path $base "42/media/java/$name.jar"))) { throw "Missing helper $name" }
@@ -696,7 +696,8 @@ try {
         foreach ($name in $moved) { [IO.Directory]::Move((Join-Path $backupRoot $name),(Join-Path $mods $name)) }
         throw
     }
-    Write-Host "Installed In Ancient Time, Dartford Load Time and Animal Population Fix."
+    Write-Host "Installed In Ancient Time, Dartford Load Time, Animal Population Fix and optional Atmosphere."
+    Write-Host 'For client effects, enable In Ancient Time - Atmosphere with ZombieBuddy, review ancienttime.atmosphere and restart. Adjust Zomboid/Lua/IAT-Atmosphere.properties after entering a world.'
     Write-Host 'The map includes the Build 42 framework and 17 occupations. Leave the old 10 Years Later Occupations and Profession Framework add-ons disabled.'
     Write-Host 'To unlock Tell, enable Ultimate Marksman on the server and all clients. The other 16 roles work without it. https://steamcommunity.com/sharedfiles/filedetails/?id=3775366853'
     if ($moved.Count) { Write-Host "Previous installation saved at $backupRoot" }
