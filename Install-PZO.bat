@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "DARTFORD_INSTALLER=%~f0"
-set "DARTFORD_HEADER_BYTES=0000044124"
+set "DARTFORD_HEADER_BYTES=0000044330"
 set "DARTFORD_INPUT_ZIP=%~1"
 set "DARTFORD_INSTALL_QUIET=0"
 set "DARTFORD_LEGACY_SERVER=0"
@@ -32,8 +32,8 @@ exit /b %DARTFORD_RESULT%
 # Embedded as plain text in Install-In-Ancient-Time.bat by the release builder.
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = [IO.Path]::Combine($PSHOME,'Modules') + ';' + $env:PSModulePath
-$version = '1.3.23'
-$expected = 'a9079ea2a42be8341f2008429f2a6d67bb324b8616c3b940258498702c1bd4bd'
+$version = '1.3.24'
+$expected = '3d6a0692f43eb146fd120fa845a0abfaff3f6873d6d77080c8ea22adaa3d07ce'
 $quiet = $env:DARTFORD_INSTALL_QUIET -eq '1'
 $configDir = if ($env:ZOMBOID_CACHEDIR) { $env:ZOMBOID_CACHEDIR } else { Join-Path $env:USERPROFILE 'Zomboid' }
 $configDir = [IO.Path]::GetFullPath($configDir)
@@ -551,6 +551,7 @@ function Show-Dependencies {
             }
         }
     }
+    Write-Host 'Optional robes and plain bycocket from Medieval Makeshiftery by kiyoshi. Enable medievalmakeshiftery on host and clients. https://steamcommunity.com/sharedfiles/filedetails/?id=3729408022'
     $missing = @()
     foreach ($dep in $required) {
         $found = $localIds.ContainsKey($dep[0])
