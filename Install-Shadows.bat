@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "DARTFORD_INSTALLER=%~f0"
-set "DARTFORD_HEADER_BYTES=0000044330"
+set "DARTFORD_HEADER_BYTES=0000044722"
 set "DARTFORD_INPUT_ZIP=%~1"
 set "DARTFORD_INSTALL_QUIET=0"
 set "DARTFORD_LEGACY_SERVER=0"
@@ -32,8 +32,8 @@ exit /b %DARTFORD_RESULT%
 # Embedded as plain text in Install-In-Ancient-Time.bat by the release builder.
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = [IO.Path]::Combine($PSHOME,'Modules') + ';' + $env:PSModulePath
-$version = '1.3.24'
-$expected = '3d6a0692f43eb146fd120fa845a0abfaff3f6873d6d77080c8ea22adaa3d07ce'
+$version = '1.3.25'
+$expected = 'a1cada0a708019758b7eed893d7f72edef0e9a1bc72750da59c06384bc324d51'
 $quiet = $env:DARTFORD_INSTALL_QUIET -eq '1'
 $configDir = if ($env:ZOMBOID_CACHEDIR) { $env:ZOMBOID_CACHEDIR } else { Join-Path $env:USERPROFILE 'Zomboid' }
 $configDir = [IO.Path]::GetFullPath($configDir)
@@ -534,7 +534,7 @@ function Show-Dependencies {
     $libraries = @(Get-SteamLibraries)
     $required = @(
         @('ZombieBuddy','3619862853','ZombieBuddy for the map and its Java helpers'),
-        @('MedievalZ','3661164291','Medieval Z by Nik for starting clothes'),
+        @('MedievalZ','3661164291','Medieval Z by Nik (MedievalZ) for starting clothes, camp chest armour and books, and the Templar kit with Great Helm'),
         @('UnofficialMappersCommunityTilePack','3628736763','Unofficial Mappers Community Tile Pack'),
         @('simonMDsTiles','2852704777',"Simon MD's Tiles"),
         @('TYL_B42_STABLE_UNOFFICIAL','3781486512','10 Years Later for Build 42')
@@ -564,9 +564,12 @@ function Show-Dependencies {
             }
             if ($found) { break }
         }
-        if ($found) { Write-Host ("Found " + $dep[2]) }
+        $url = "https://steamcommunity.com/sharedfiles/filedetails/?id=" + $dep[1]
+        if ($found) {
+            $link = if ($dep[0] -eq 'MedievalZ') { "  " + $url } else { '' }
+            Write-Host ("Found " + $dep[2] + $link)
+        }
         else {
-            $url = "https://steamcommunity.com/sharedfiles/filedetails/?id=" + $dep[1]
             Write-Host ("Subscribe to " + $dep[2] + "  " + $url)
             $missing += $url
         }
@@ -711,6 +714,7 @@ try {
     } else { Write-Host 'Offline or quiet install. No version check or external downloads.'; $quiet=$true }
     Show-Dependencies
     Write-Host 'Enable Medieval Z by Nik, the three tile dependencies and ZombieBuddy before In Ancient Time. Enable Dartford Load Time and Animal Population Fix. Approve ancienttime.airwaves for menu music, dead radios and silent TV channels. Restart the game after enabling the map.'
+    Write-Host 'Optional B&Q solar parts and magazines. Enable Plysken Solar Revolution (PSR) on the host and all clients before looting B&Q. https://steamcommunity.com/sharedfiles/filedetails/?id=3725311427'
 } finally {
     if ($stage -and [IO.Directory]::Exists($stage) -and [IO.Path]::GetDirectoryName($stage) -eq $configDir -and [IO.Path]::GetFileName($stage) -match '^Dartford-install-[0-9a-f]{32}$') { Remove-Item -LiteralPath $stage -Recurse -Force }
     if ($incoming -and [IO.File]::Exists($incoming)) { Remove-Item -LiteralPath $incoming -Force }
