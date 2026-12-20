@@ -1,0 +1,306 @@
+[
+  {
+    "id": "Bandits2",
+    "folder": "Bandits",
+    "workshop": "3268487204",
+    "info": "42.22/mod.info",
+    "signature": "1a8b0d878923dc4c2ed8a962e77e4058e8afde8c2a6bcfcd6f4f9a355b0ab862",
+    "files": [
+      {
+        "path": "42.22/media/scripts/zs_items.txt",
+        "before": "015b12eed276c4a0002e695aeb91d747e0379a054ca412c42fa3fc47905edcc8",
+        "after": "ac88d7657a6ac0b584a399b9f63b1e74e376347f5b98e60a64385a255db44d0b",
+        "changes": [
+          {
+            "find": "        ItemType = base:weapon,\r\n        WeaponSprite = BucketEmpty,\r\n        StaticModel = BucketEmpty,\r\n        WorldStaticModel = Bucket_Ground,\r\n",
+            "replace": "        ItemType = base:weapon,\r\n        WeaponSprite = Bucket,\r\n        StaticModel = Bucket,\r\n        WorldStaticModel = Bucket_Ground,\r\n"
+          },
+          {
+            "find": "\t\tStaticModel = Book,\r\n\t\tWorldStaticModel = BookClosedGround\r\n        DisplayName=Zombie Book,\r\n",
+            "replace": "\t\tStaticModel = Book,\r\n\t\tWorldStaticModel = BookClosedGround,\r\n        DisplayName=Zombie Book,\r\n"
+          },
+          {
+            "find": "\t\tStaticModel = Cigarette,\r\n\t\tWorldStaticModel = CigarettePack_Ground\r\n        DisplayName=Zombie Cigarette,\r\n",
+            "replace": "\t\tStaticModel = Cigarette,\r\n\t\tWorldStaticModel = CigarettePack_Ground,\r\n        DisplayName=Zombie Cigarette,\r\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BicycleMod",
+    "folder": "Bicycle",
+    "workshop": "3461415167",
+    "info": "42.20/mod.info",
+    "signature": "3315fe279b9aad6543b5ced21c86f0919b0a245ca884af883decde4b6d94e865",
+    "files": [
+      {
+        "path": "42.20/media/scripts/Bicycle_item.txt",
+        "before": "cbd372635f46be166030ba4f3b8ddcd85f1f06869590cd956e92960a0d7aaa34",
+        "after": "4ba599e8351e47002fbbe9634800bdd63af726def6039b731c07b5e3c87c3249",
+        "changes": [
+          {
+            "find": "        MountOn = Bicycle;Bicycle_RedStreet;Bicycle_Teal;Bicycle_Silver;Bicycle_Purple;Bicycle_Police;Bicycle_PoliceBrown,\r\n        WorldStaticModel = Plasticbag,\r\n        PartType = PlasticBagLeft,\r\n",
+            "replace": "        MountOn = Bicycle;Bicycle_RedStreet;Bicycle_Teal;Bicycle_Silver;Bicycle_Purple;Bicycle_Police;Bicycle_PoliceBrown,\r\n        WorldStaticModel = PlasticBag_Ground,\r\n        PartType = PlasticBagLeft,\r\n"
+          },
+          {
+            "find": "        MountOn = Bicycle;Bicycle_RedStreet;Bicycle_Teal;Bicycle_Silver;Bicycle_Purple;Bicycle_Police;Bicycle_PoliceBrown,\r\n        WorldStaticModel = Plasticbag,\r\n        PartType = PlasticBagRight,\r\n",
+            "replace": "        MountOn = Bicycle;Bicycle_RedStreet;Bicycle_Teal;Bicycle_Silver;Bicycle_Purple;Bicycle_Police;Bicycle_PoliceBrown,\r\n        WorldStaticModel = PlasticBag_Ground,\r\n        PartType = PlasticBagRight,\r\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "FTZCartsTrolleys",
+    "folder": "FTZCartsTrolleys",
+    "workshop": "3815775971",
+    "info": "42/mod.info",
+    "signature": "3b4d0218cb80cd885b7047f8d7cd65a6579783db98592928a74cc41d0a4de8ac",
+    "files": [
+      {
+        "path": "42/media/scripts/FTZ_carts_items.txt",
+        "before": "20fb57c7c8e19702c2653785dfbaa0bae0eadcbf0c69023f5a7f68cb85257b33",
+        "after": "73058e05f3febdde11b89b0cc62f913f3c3a9ce8bbfc06ac77ebf111de9c9104",
+        "changes": [
+          {
+            "find": "{\n    imports\n    {\n        Base\n    }\n\n",
+            "replace": "{\n\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MedievalZ",
+    "folder": "MedievalZ",
+    "workshop": "3661164291",
+    "info": "42.13/mod.info",
+    "signature": "d2a89a30aa020b77c08c4285802d85cc71a745770ad721adf5aa12108c8ec32b",
+    "files": [
+      {
+        "path": "42.13/media/scripts/MedievalZ_Weapon Executioner Sword.txt",
+        "before": "302dded2a71c3c8cad9f2f8fdf975fa2306101e044340107fb9de9570bdcbd5d",
+        "after": "84a0c2e73895ed3905288f81e368866c4835407e8c3f47dd34f7de2392463432",
+        "changes": [
+          {
+            "find": "        Icon = MZSwordHandle,\r\n        StaticModel = ExecutionerSword1Handle,\r\n        WorldStaticModel = LongSword1Handle,\r\n",
+            "replace": "        Icon = MZSwordHandle,\r\n        StaticModel = ExecutionerSwordHandle,\r\n        WorldStaticModel = LongSword1Handle,\r\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TNFPB42",
+    "folder": "Totally's NATO Firearms Pack B42",
+    "workshop": "3243805556",
+    "info": "42.0/mod.info",
+    "signature": "8726182b4e9887775592b71d26a495094f9dbc409e16db610cb495bd6c8bc30b",
+    "files": [
+      {
+        "path": "42.0/media/scripts/Items/TNFP_Items.txt",
+        "before": "b7681b9a97fa1e453534b08d20f98417c27edc022863bcb413d50527c2b5020c",
+        "after": "1ddfc2a225a1f3e3891cf1924baef820051ea02f2a1f41d13e1566d53ef47812",
+        "changes": [
+          {
+            "find": "{\r\n\timports    \r\n    {\r\n\t\tBase\r\n\t}\r\n\titem G3Magazine\r\n",
+            "replace": "{\r\n\titem G3Magazine\r\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Antique Swords",
+    "folder": "[B42] Antique Swords",
+    "workshop": "3717809483",
+    "info": "42/mod.info",
+    "signature": "946ba94026db48865838101edc256f6319bb499b3c9ef63ef76ed64657382ccc",
+    "files": [
+      {
+        "path": "42/media/scripts/generated/Antique Swords_Items.txt",
+        "before": "2244f6035fd6c5cb868f53ef616e93748c3c47341500cce96560b7fa1d89b362",
+        "after": "a7a4a4e8bc87cf5fd59a04058789a7d1b8b9c8f463ad8c7e0457b6559621349a",
+        "changes": [
+          {
+            "find": "        WeaponLength = 0.4,\r\n        WeaponSprite = Weapons/1Handed/Officer\u2019s_Sword,\r\n        WorldStaticModel = Officer\u2019s_Sword,\r\n",
+            "replace": "        WeaponLength = 0.4,\r\n        WeaponSprite = Officer\u2019s_Sword,\r\n        WorldStaticModel = Officer\u2019s_Sword,\r\n"
+          },
+          {
+            "find": "        WeaponLength = 0.4,\r\n        WeaponSprite = Weapons/1Handed/Cavalry_Sabre,\r\n        WorldStaticModel = Cavalry_Sabre,\r\n",
+            "replace": "        WeaponLength = 0.4,\r\n        WeaponSprite = Cavalry_Sabre,\r\n        WorldStaticModel = Cavalry_Sabre,\r\n"
+          },
+          {
+            "find": "        WeaponLength = 0.4,\r\n        WeaponSprite = Weapons/1Handed/Mameluke_Sabre,\r\n        WorldStaticModel = Mameluke_Sabre,\r\n",
+            "replace": "        WeaponLength = 0.4,\r\n        WeaponSprite = Mameluke_Sabre,\r\n        WorldStaticModel = Mameluke_Sabre,\r\n"
+          },
+          {
+            "find": "        WeaponLength = 0.4,\r\n        WeaponSprite = Weapons/1Handed/Infantry_Hanger,\r\n        WorldStaticModel = Infantry_Hanger,\r\n",
+            "replace": "        WeaponLength = 0.4,\r\n        WeaponSprite = Infantry_Hanger,\r\n        WorldStaticModel = Infantry_Hanger,\r\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JnG_British_DPM_Uniform",
+    "folder": "[J&G] British DPM Uniform",
+    "workshop": "3654107996",
+    "info": "42.20/mod.info",
+    "signature": "5ed4d2ab4ad5ab5eda97557f1b5cd58644b80072a518fc0801fd117d8adaf43d",
+    "files": [
+      {
+        "path": "common/media/scripts/items_dpm95_camo.txt",
+        "before": "d2daf6bc90c7fbcd581101120be45dafee5f3ae8e5e89534eaa467dd72945f66",
+        "after": "c984ff46d6a4346394a21532834f5a9618fd28bcddf1818008f37beeea77e2b6",
+        "changes": [
+          {
+            "find": "{\r\n    imports\r\n    {\r\n        Base\r\n    }\r\n\r\n",
+            "replace": "{\r\n\r\n"
+          }
+        ]
+      },
+      {
+        "path": "common/media/scripts/models_dpm95_camo.txt",
+        "before": "5ef1b493e581fdf1fa621d937acabed6402fce357ecdff829224ca243b568ebb",
+        "after": "c213090351e42f084fd4639189f348836be4049be6e90d23beb0898fbaf568ff",
+        "changes": [
+          {
+            "find": "{\r\n    imports\r\n    {\r\n        Base\r\n    }\r\n\r\n",
+            "replace": "{\r\n\r\n"
+          }
+        ]
+      },
+      {
+        "path": "common/media/scripts/recipes_dpm95_camo.txt",
+        "before": "c849772e1276d64c5f82a5df1f67bb62b221df39507c59992fccf02bf4f846a4",
+        "after": "41e47b229d7ddad986bfc9e0b29dfaa5b5e4600e7419d5fc3b926287a3367a5a",
+        "changes": [
+          {
+            "find": "{\r\n    imports\r\n    {\r\n        Base\r\n    }\r\n\r\n",
+            "replace": "{\r\n\r\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DiseaseMod",
+    "folder": "RealisticDiseases",
+    "workshop": "3629659534",
+    "info": "42/mod.info",
+    "signature": "1071db52876ad7cbf54ebea2883d931ec5fdaf36f6abd7bf3094a85a0cf09528",
+    "files": [
+      {
+        "path": "42/media/lua/shared/Translate/EN/Sandbox.json",
+        "before": "a194d4f7e4ceaf2837bc0f276d58beaa3fae350fd7e3738582f38508cd61792d",
+        "after": "45283aa865b95933c3d5a98636a79f4e80930ad02f7159c6ec589db3dde7f0ca",
+        "changes": [
+          {
+            "find": "  \"Sandbox_RD_ASTHMATICDISEASECHANCE\": \"Asthmatic chance increase\",\r\n  \"Sandbox_RD_ASTHMATICDISEASECHANCE_tooltip\": \"Increase the chance for cold or flu with this value\\nThis applies when the character has the Asthmatic trait (1=1% more chance)\",\r\n\r\n",
+            "replace": "  \"Sandbox_RD_ASTHMATICDISEASECHANCE\": \"Asthmatic chance increase\",\r\n  \"Sandbox_RD_ASTHMATICDISEASECHANCE_tooltip\": \"Increase the chance for cold or flu with this value\\nThis applies when the character has the Asthmatic trait (1 = one per cent more chance)\",\r\n\r\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TchernoLib",
+    "folder": "TchernoLib",
+    "workshop": "3389605231",
+    "info": "common/mod.info",
+    "signature": "e9511664a8ccfb32604153b3d57a5e8f3192167e79f8a28bf88830457a296cda",
+    "files": [
+      {
+        "path": "common/media/lua/shared/Shared_local.lua",
+        "before": "78cbef0063ce9c9a916f5c53a464c99aa5f6cc0d8d7cf986ef2ca2fb91466350",
+        "after": "41c14e6e3c3db0ce34908843c8ba3847899d3fbf046369670747d8489ea8ba13",
+        "changes": [
+          {
+            "find": "\r\nlcl.PZArrayList_base        = __classmetatables[PZArrayList.class].__index\r\nlcl.PZArrayList_size        = lcl.PZArrayList_base.size\r\n",
+            "replace": "\r\nlcl.PZArrayList_base        = (PZArrayList and __classmetatables[PZArrayList.class] and __classmetatables[PZArrayList.class].__index) or {\n    size = function(list) return list:size() end,\n    get = function(list, index) return list:get(index) end,\n    add = function(list, item) return list:add(item) end,\n}\r\nlcl.PZArrayList_size        = lcl.PZArrayList_base.size\r\n"
+          }
+        ]
+      },
+      {
+        "path": "common/media/lua/shared/Movement/WalkSpeedReverseEngineering.lua",
+        "before": "26a71c92fcfbcf37e5c45974940009f40a3a9e7cd83d77b3b2738ce37cb51544",
+        "after": "960ca0496a736edf988b0fa8e8f2c8b50897835e8878d35fec67edddf59bccaa",
+        "changes": [
+          {
+            "find": "\r\nlcl.tc_base            = __classmetatables[TraitCollection.class].__index\r\nlcl.tc_contains        = lcl.tc_base.contains\r\n\r\nlcl.Thermoregulator_base    = __classmetatables[Thermoregulator.class].__index\r\nlcl.tr_getMovementModifier  = lcl.Thermoregulator_base.getMovementModifier\r\n",
+            "replace": "\r\n\r\nlcl.Thermoregulator_base    = (Thermoregulator and __classmetatables[Thermoregulator.class] and __classmetatables[Thermoregulator.class].__index) or {getMovementModifier=function(obj) return obj:getMovementModifier() end}\r\nlcl.tr_getMovementModifier  = lcl.Thermoregulator_base.getMovementModifier\r\n"
+          },
+          {
+            "find": "    if panicLevel >= 3 then\r\n        local traits  = lcl.player_getTraits(isoPlayer)\r\n        if traits and lcl.tc_contains(traits, \"AdrenalineJunkie\") then\r\n            baseSpeed = baseSpeed + (panicLevel + 1) / 20.0F;\r\n",
+            "replace": "    if panicLevel >= 3 then\r\n        if isoPlayer:hasTrait(CharacterTrait.ADRENALINE_JUNKIE) then\r\n            baseSpeed = baseSpeed + (panicLevel + 1) / 20.0F;\r\n"
+          }
+        ]
+      },
+      {
+        "path": "common/media/lua/client/Spectate/SpectateRemoveContext.lua",
+        "before": "426c43f2aaf1c6fccfaa6dbfcd78fca413cd578152bd5131ff445cf3b9b68d30",
+        "after": "984141ea4131a5e16bf5c5abad667694eeb4bd78dae3cccd33f534e0377c3fc1",
+        "changes": [
+          {
+            "find": "local ul_ISWorldMenuElements_ContextDebugHighlights = ISWorldMenuElements.ContextDebugHighlights\r\nfunction ISWorldMenuElements.ContextDebugHighlights()\r\n    if Spectate.isSpectating(getPlayer()) then\r\n        return ISMenuElement.new();\r\n    else\r\n        return ul_ISWorldMenuElements_ContextDebugHighlights()\r\n    end\r\n",
+            "replace": "local ul_ISWorldMenuElements_ContextDebugHighlights = ISWorldMenuElements.ContextDebugHighlights\r\nif type(ul_ISWorldMenuElements_ContextDebugHighlights) == \"function\" then\r\n    function ISWorldMenuElements.ContextDebugHighlights()\r\n        if Spectate.isSpectating(getPlayer()) then\r\n            return ISMenuElement.new();\r\n        else\r\n            return ul_ISWorldMenuElements_ContextDebugHighlights()\r\n        end\r\n    end\r\n"
+          },
+          {
+            "find": "local ul_ISWorldMenuElements_ContextDisassemble = ISWorldMenuElements.ContextDisassemble\r\nfunction ISWorldMenuElements.ContextDisassemble()\r\n    if Spectate.isSpectating(getPlayer()) then\r\n        return ISMenuElement.new();\r\n    else\r\n        return ul_ISWorldMenuElements_ContextDisassemble()\r\n    end\r\n",
+            "replace": "local ul_ISWorldMenuElements_ContextDisassemble = ISWorldMenuElements.ContextDisassemble\r\nif type(ul_ISWorldMenuElements_ContextDisassemble) == \"function\" then\r\n    function ISWorldMenuElements.ContextDisassemble()\r\n        if Spectate.isSpectating(getPlayer()) then\r\n            return ISMenuElement.new();\r\n        else\r\n            return ul_ISWorldMenuElements_ContextDisassemble()\r\n        end\r\n    end\r\n"
+          },
+          {
+            "find": "local ul_ISWorldMenuElements_ContextTelevision = ISWorldMenuElements.ContextTelevision\r\nfunction ISWorldMenuElements.ContextTelevision()\r\n    if Spectate.isSpectating(getPlayer()) then\r\n        return ISMenuElement.new();\r\n    else\r\n        return ul_ISWorldMenuElements_ContextTelevision()\r\n    end\r\n",
+            "replace": "local ul_ISWorldMenuElements_ContextTelevision = ISWorldMenuElements.ContextTelevision\r\nif type(ul_ISWorldMenuElements_ContextTelevision) == \"function\" then\r\n    function ISWorldMenuElements.ContextTelevision()\r\n        if Spectate.isSpectating(getPlayer()) then\r\n            return ISMenuElement.new();\r\n        else\r\n            return ul_ISWorldMenuElements_ContextTelevision()\r\n        end\r\n    end\r\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ZombieBuddy",
+    "folder": "ZombieBuddy",
+    "workshop": "3619862853",
+    "info": "42/mod.info",
+    "signature": "7febf7d368fb1be8973d7ebf2626f362c8534887809071a4e733668631c9399b",
+    "files": [
+      {
+        "path": "42/media/lua/client/ZombieBuddy_Options.lua",
+        "before": "22c9b1430067825d13bbde5ef32eff163a90ba77044a973856ec414774fb5ce4",
+        "after": "8192c292936a077a2c84dba96429cb06656e891ab6ed872f2f21a3b9877fb754",
+        "changes": [
+          {
+            "find": "local function applySettings()\n    if ZombieBuddy.setAutoFixModOrder then",
+            "replace": "local function applySettings()\n    if not ZombieBuddy then return end\n    if ZombieBuddy.setAutoFixModOrder then"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TrueHallucinations",
+    "folder": "TrueHallucinations",
+    "workshop": "3852447852",
+    "info": "42/mod.info",
+    "signature": "faf7694d8dc0c82aa2e194b3bcf8da358976a9b7059cdb9568afb8f24a35e5ad",
+    "files": [
+      {
+        "path": "42/media/lua/client/TrueHallucinations_AudioUI.lua",
+        "before": "a64c910312f2c63eed1202466d983876ae02928ffdf7c15ca06268de64c6a559",
+        "after": "9bfe1ac252f57bc747201d84f68138efde9c3ec09aadfa5e525fad3ca02ff72c",
+        "changes": [
+          {
+            "find": "local function stopPhantomHeli(player)",
+            "replace": "local stopWatchAlarm\nlocal function stopPhantomHeli(player)"
+          },
+          {
+            "find": "local function stopWatchAlarm(player)",
+            "replace": "stopWatchAlarm = function(player)"
+          }
+        ]
+      }
+    ]
+  }
+]
