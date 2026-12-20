@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "mapVersion": "1.3.56",
-  "releaseTag": "v1.3.56",
-  "zipSha256": "a38744d9c750d15a416b70b0a6cc90409784a785b7aedc217de114eed2b9aef6",
+  "mapVersion": "1.3.57",
+  "releaseTag": "v1.3.57",
+  "zipSha256": "67b64c4cf27b26ad58ff155dff05087af9291b3edec17fa8f6830452640c0f88",
   "files": {
     "Install-In-Ancient-Time.bat": {
-      "sha256": "9af2acca91f8c33d3236576c4f122715e8b7e3c37e298dc31a77e870c61bf763",
-      "size": 301830294
+      "sha256": "3d05aa5332d88d5046fc50b3ff6b49aceda906c4080f7d46a1032686472ea978",
+      "size": 301832370
     },
     "Install-Shadows.bat": {
-      "sha256": "19a52beb199b45ea4317b2f5ba4f983ad660b23ffdafc31199ae35d540cd10d6",
-      "size": 302775
+      "sha256": "6f6eff8467fb39496a01a011d019015b0e5810806a9acd3fee064859e42b363e",
+      "size": 302891
     },
     "Install-PZO.bat": {
-      "sha256": "fff5cdad54b840672388b3fff6a07dcffb5321c0848de37996bc07ea0f453433",
-      "size": 302775
+      "sha256": "a5a1cd233268630c39492f82e6275f73c1c957102952cac18a44eb899d507361",
+      "size": 302891
     }
   }
 }
