@@ -1,9 +1,9 @@
 # In Ancient Time
 
 <!-- iat-downloads -->
-### In Ancient Time 1.3.61
+### In Ancient Time 1.3.62
 
-[Download the Windows installer](https://github.com/ShockerTenVolt/In-Ancient-Time/releases/download/v1.3.61/Install-In-Ancient-Time.bat) · [Mod ZIP](https://github.com/ShockerTenVolt/In-Ancient-Time/releases/download/v1.3.61/In-Ancient-Time.zip) · [Release page](https://github.com/ShockerTenVolt/In-Ancient-Time/releases/tag/v1.3.61)
+[Download the Windows installer](https://github.com/ShockerTenVolt/In-Ancient-Time/releases/download/v1.3.62/Install-In-Ancient-Time.bat) · [Mod ZIP](https://github.com/ShockerTenVolt/In-Ancient-Time/releases/download/v1.3.62/In-Ancient-Time.zip) · [Release page](https://github.com/ShockerTenVolt/In-Ancient-Time/releases/tag/v1.3.62)
 
 The installer includes the map. If your old installer cannot update, download this version once. Use the links above for the playable files. The green **Code** button downloads only the setup files.
 
@@ -15,9 +15,9 @@ For a dedicated host, [IAT-Server-Fixes.py](IAT-Server-Fixes.py) and [IAT-Fixes.
 
 On Windows, run `Install-In-Ancient-Time.bat /mpcheck "IAT-Match.json"` with the JSON from your admin. This checks the mod files selected by the host. Check the game build, Java extensions, full map archive and live connection separately.
 
-Map SHA-256 `b9ad64ef0994689064ae2e31fa7a7ada9abd809c0550a4edcbfd21af26714198`
+Map SHA-256 `0aeca7c5b7187a6978466e6cac66497ae8d4f20ad983803106708521797fd886`
 
-Installer SHA-256 `8a5abf20aeb97b3206ab473650db6b20ab2ed10a5c4779524217f100503fe8ba`
+Installer SHA-256 `cf7f18d7a5821e7ab63bb9fe93c003bcdef139aca7ff876d0bf2c4a54c30a28b`
 <!-- /iat-downloads -->
 
 A
